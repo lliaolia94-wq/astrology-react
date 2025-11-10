@@ -1,0 +1,70 @@
+.energy-day-block {
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 0;
+  padding: 0.75rem;
+  margin: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border: none;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+  box-shadow: none;
+}
+
+.energy-day-block:hover {
+  box-shadow: none;
+  transform: none;
+  border-color: rgba(148, 163, 184, 0.3);
+  background: rgba(123, 104, 238, 0.15);
+}
+
+.energy-day-block__title {
+  margin-bottom: 0.75rem;
+  color: #334155;
+  font-weight: 600;
+  font-size: 1.0625rem !important; /* 17px как в Telegram */
+}
+
+.energy-day-block__themes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.energy-day-block__theme {
+  width: 100%;
+}
+
+.energy-day-block__theme-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.375rem;
+}
+
+.energy-day-block__theme-name {
+  color: #334155;
+  font-weight: 400 !important;
+  font-size: 0.9375rem !important; /* 15px как в Telegram */
+}
+
+.energy-day-block__theme-level {
+  color: #475569;
+  font-size: 0.8125rem !important; /* 13px как в Telegram */
+}
+
+.energy-day-block__bar {
+  width: 100%;
+  height: 8px;
+  background-color: rgba(148, 163, 184, 0.2);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.energy-day-block__bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease-in-out;
+  box-shadow: none;
+}
+

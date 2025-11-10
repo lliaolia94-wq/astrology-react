@@ -1,0 +1,192 @@
+.chat-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: linear-gradient(180deg, #b4c4d8 0%, #6c83a9 50%, #3e4e64 100%);
+  padding-bottom: 80px; /* Место для нижней навигации */
+}
+
+.chat-screen__header {
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: none;
+}
+
+.chat-screen__header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.chat-screen__greeting {
+  margin: 0;
+  color: #334155;
+  font-weight: 600;
+  font-size: 1.0625rem !important; /* 17px как в Telegram */
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chat-screen__greeting-icon {
+  display: inline-block;
+  vertical-align: middle;
+  color: #6366f1;
+  width: 20px;
+  height: 20px;
+}
+
+.chat-screen__status {
+  margin-top: 0.25rem;
+  color: #475569;
+  font-size: 0.8125rem !important; /* 13px как в Telegram */
+}
+
+.chat-screen__notifications {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+}
+
+.chat-screen__notifications:hover {
+  background-color: rgba(123, 104, 238, 0.15);
+  color: #6366f1;
+  transform: none;
+}
+
+.chat-screen__notifications svg {
+  width: 20px;
+  height: 20px;
+}
+
+.chat-screen__templates {
+  padding: 0.75rem 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chat-screen__templates-scroll {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+  min-width: max-content;
+}
+
+.chat-screen__templates-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.chat-screen__messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.chat-screen__input-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(148, 163, 184, 0.3);
+  position: sticky;
+  bottom: 0;
+  z-index: 100;
+  box-shadow: none;
+}
+
+.chat-screen__input {
+  flex: 1;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 1.25rem;
+  font-size: 0.9375rem; /* 15px как в Telegram */
+  font-family: var(--font-family-primary);
+  outline: none;
+  transition: all 0.2s;
+  background-color: rgba(255, 255, 255, 0.8);
+  color: #334155;
+}
+
+.chat-screen__input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.chat-screen__input::placeholder {
+  color: #94a3b8;
+}
+
+.chat-screen__input-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+}
+
+.chat-screen__input-button:hover {
+  background-color: rgba(123, 104, 238, 0.15);
+  color: #6366f1;
+  transform: none;
+}
+
+.chat-screen__input-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.chat-screen__send-button {
+  background: #6366f1;
+  border: none;
+  color: #FFFFFF;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+  width: 36px;
+  height: 36px;
+}
+
+.chat-screen__send-button:hover:not(:disabled) {
+  background: #4f46e5;
+  box-shadow: 0 2px 12px rgba(99, 102, 241, 0.4);
+  transform: none;
+}
+
+.chat-screen__send-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: scale(1);
+}
+
+.chat-screen__send-button svg {
+  width: 20px;
+  height: 20px;
+}
+

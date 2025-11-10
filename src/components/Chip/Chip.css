@@ -1,0 +1,83 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background-color: rgba(255, 255, 255, 0.8);
+  color: #334155;
+  font-size: 0.9375rem; /* 15px как в Telegram */
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  white-space: nowrap;
+  font-family: var(--font-family-primary);
+}
+
+.chip:hover {
+  background-color: rgba(255, 255, 255, 1);
+  border-color: rgba(148, 163, 184, 0.5);
+  transform: none;
+}
+
+.chip:active {
+  background-color: rgba(255, 255, 255, 0.9);
+  transform: none;
+}
+
+.chip--outlined {
+  background-color: transparent;
+  border-color: #6366f1;
+  color: #6366f1;
+}
+
+.chip--outlined:hover {
+  background-color: rgba(123, 104, 238, 0.15);
+  border-color: #8b5cf6;
+}
+
+.chip--outlined .chip__icon {
+  color: #6366f1;
+}
+
+.chip--outlined:hover .chip__icon {
+  color: #8b5cf6;
+}
+
+.chip--filled {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border-color: #6366f1;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.chip--filled:hover {
+  background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  box-shadow: none;
+}
+
+.chip--sm {
+  padding: 0.375rem 0.625rem;
+  font-size: 0.8125rem; /* 13px как в Telegram */
+}
+
+.chip__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.chip__icon svg {
+  width: 1em;
+  height: 1em;
+  color: inherit;
+}
+
+.chip__label {
+  line-height: 1;
+  font-family: var(--font-family-primary);
+}
+

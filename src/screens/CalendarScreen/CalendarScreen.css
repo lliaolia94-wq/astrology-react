@@ -1,0 +1,1019 @@
+.calendar-screen {
+  padding: 0.5rem;
+  padding-bottom: 100px;
+  background: linear-gradient(180deg, #b4c4d8 0%, #6c83a9 50%, #3e4e64 100%);
+  min-height: 100vh;
+}
+
+/* Панель выбора года */
+.calendar-screen__year-selector {
+  position: relative;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  padding: 0.75rem;
+}
+
+.calendar-screen__year-button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.3s ease;
+}
+
+.calendar-screen__year-icon-left {
+  color: #475569;
+  flex-shrink: 0;
+  transition: color 0.3s ease;
+}
+
+.calendar-screen__year-button:hover .calendar-screen__year-icon-left {
+  color: #334155;
+}
+
+.calendar-screen__year-text {
+  color: #334155;
+  transition: color 0.3s ease;
+  font-size: 0.9375rem !important; /* 15px как в Telegram */
+  font-weight: 400 !important;
+  margin: 0;
+}
+
+.calendar-screen__year-button:hover .calendar-screen__year-text {
+  color: #1e293b;
+}
+
+.calendar-screen__year-icon {
+  color: #475569;
+  transition: transform 0.3s ease, color 0.3s ease;
+  flex-shrink: 0;
+}
+
+.calendar-screen__year-icon--open {
+  transform: rotate(180deg);
+  color: #334155;
+}
+
+.calendar-screen__year-button:hover .calendar-screen__year-icon {
+  color: #6366f1;
+}
+
+.calendar-screen__year-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 0.5rem;
+  z-index: 1000;
+  min-width: 100px;
+  max-height: 280px;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+}
+
+.calendar-screen__year-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.calendar-screen__year-dropdown::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.calendar-screen__year-dropdown::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 3px;
+}
+
+.calendar-screen__year-dropdown::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+.calendar-screen__year-dropdown-content {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0;
+}
+
+.calendar-screen__year-option {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px; /* Telegram стандарт */
+  padding: 0.75rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  text-align: left;
+}
+
+.calendar-screen__year-option:hover {
+  background-color: rgba(123, 104, 238, 0.15);
+}
+
+.calendar-screen__year-option--active {
+  background-color: rgba(123, 104, 238, 0.2);
+}
+
+.calendar-screen__year-option--active:hover {
+  background-color: rgba(123, 104, 238, 0.25);
+}
+
+.calendar-screen__year-option-text {
+  color: #334155;
+  transition: color 0.2s ease, font-weight 0.2s ease;
+  font-size: 0.9375rem !important; /* 15px как в Telegram */
+  font-weight: 400 !important;
+  margin: 0;
+}
+
+.calendar-screen__year-option:hover .calendar-screen__year-option-text {
+  color: #1e293b;
+}
+
+.calendar-screen__year-option--active .calendar-screen__year-option-text {
+  font-weight: 600;
+  color: #6366f1;
+}
+
+/* Прокрутка месяцев */
+.calendar-screen__months-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE и Edge */
+  margin-bottom: 1rem;
+  padding: 0.75rem 0;
+  position: relative;
+  background: rgba(255, 255, 255, 0.6); /* Светлый фон */
+  border-radius: 0;
+  margin-left: -0.5rem;
+  margin-right: -0.5rem;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+.calendar-screen__months-scroll::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+.calendar-screen__months-container {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 0 1rem;
+  min-width: max-content;
+  position: relative;
+}
+
+/* Градиентные маски для плавного затухания по краям */
+.calendar-screen__months-scroll::before,
+.calendar-screen__months-scroll::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3rem;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.calendar-screen__months-scroll::before {
+  left: 0;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.6), transparent);
+}
+
+.calendar-screen__months-scroll::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(255, 255, 255, 0.6), transparent);
+}
+
+.calendar-screen__month-item {
+  background: none;
+  border: none;
+  padding: 0.75rem 1.25rem;
+  cursor: pointer;
+  transition: opacity 0.3s ease, transform 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 0;
+}
+
+.calendar-screen__month-text {
+  color: #475569;
+  font-size: 0.9375rem !important; /* 15px как в Telegram */
+  font-weight: 400 !important;
+  transition: color 0.3s ease, font-weight 0.3s ease, opacity 0.3s ease;
+  display: block;
+}
+
+/* Текущий выбранный месяц - яркий темный, жирный, крупнее */
+.calendar-screen__month-item--current .calendar-screen__month-text {
+  color: #334155;
+  font-weight: 600 !important;
+  font-size: 1.0625rem !important; /* 17px как в Telegram */
+  opacity: 1;
+}
+
+/* Не выбранные месяцы - снижаем насыщенность */
+.calendar-screen__month-item:not(.calendar-screen__month-item--current) .calendar-screen__month-text {
+  color: #94a3b8;
+  opacity: 0.8;
+}
+
+/* Эффект при наведении */
+.calendar-screen__month-item:hover:not(.calendar-screen__month-item--current) .calendar-screen__month-text {
+  opacity: 1;
+  color: #475569;
+}
+
+.calendar-screen__month-item--current:hover .calendar-screen__month-text {
+  opacity: 1;
+  color: #6366f1;
+}
+
+.calendar-screen__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+  padding: 0 0.5rem;
+  align-items: stretch;
+  max-width: 100%;
+}
+
+.calendar-screen__grid > * {
+  min-height: 0;
+}
+
+.calendar-screen__weekday {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.25rem;
+}
+
+.calendar-screen__weekday-text {
+  color: #334155;
+  font-size: 0.75rem !important; /* 12px */
+  font-weight: 400 !important;
+}
+
+.calendar-screen__day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 0.25rem;
+  background-color: transparent;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  position: relative;
+  padding: 0;
+  color: #334155;
+  font-size: 0.8125rem !important; /* 13px */
+  font-weight: 400 !important;
+  min-width: 0;
+  box-sizing: border-box;
+  align-self: stretch;
+}
+
+/* Hover эффект для ячеек с событиями (одиночные, не объединенные) - круг окрашивается в цвет события */
+.calendar-screen__day--pink:hover:not(:disabled):not(.calendar-screen__day--merged-left):not(.calendar-screen__day--merged-right) .calendar-screen__day-circle {
+  background-color: #ff69b4 !important;
+}
+
+.calendar-screen__day--yellow:hover:not(:disabled):not(.calendar-screen__day--merged-left):not(.calendar-screen__day--merged-right) .calendar-screen__day-circle {
+  background-color: #ffd700 !important;
+}
+
+.calendar-screen__day--blue:hover:not(:disabled):not(.calendar-screen__day--merged-left):not(.calendar-screen__day--merged-right) .calendar-screen__day-circle {
+  background-color: #87ceeb !important;
+}
+
+.calendar-screen__day--orange:hover:not(:disabled):not(.calendar-screen__day--merged-left):not(.calendar-screen__day--merged-right) .calendar-screen__day-circle {
+  background-color: #ff7f50 !important;
+}
+
+/* Hover эффект для ячеек без событий - обведенный круг */
+.calendar-screen__day:hover:not(:disabled):not(.calendar-screen__day--pink):not(.calendar-screen__day--yellow):not(.calendar-screen__day--blue):not(.calendar-screen__day--orange):not(.calendar-screen__day--empty):not(.calendar-screen__day--merged-left):not(.calendar-screen__day--merged-right)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.2s ease;
+}
+
+.calendar-screen__day:disabled {
+  cursor: default;
+}
+
+.calendar-screen__day--empty {
+  visibility: hidden;
+}
+
+/* Выбранный день */
+.calendar-screen__day--selected {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+.calendar-screen__day--selected.calendar-screen__day--empty {
+  outline: none;
+}
+
+.calendar-screen__day-number {
+  color: #334155;
+  margin: 0;
+}
+
+/* Цветные круги для дат с событиями */
+.calendar-screen__day-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.calendar-screen__day-circle .calendar-screen__day-number {
+  color: #ffffff;
+  font-weight: 500;
+  z-index: 1;
+  position: relative;
+}
+
+/* Розовый/Пурпурный - цвет легенды с прозрачностью 50% и визуальными эффектами */
+.calendar-screen__day--pink .calendar-screen__day-circle {
+  background-color: rgba(255, 105, 180, 0.5);
+  border: 2px solid rgba(255, 105, 180, 0.8);
+  box-shadow: 
+    0 0 0 1px rgba(255, 105, 180, 0.4),
+    0 4px 12px rgba(255, 105, 180, 0.5),
+    inset 0 1px 3px rgba(255, 255, 255, 0.2);
+  filter: brightness(1.1) saturate(1.1);
+}
+
+.calendar-screen__day--pink .calendar-screen__day-circle .calendar-screen__day-number {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Золотисто-желтый - цвет легенды с прозрачностью 50% и визуальными эффектами */
+.calendar-screen__day--yellow .calendar-screen__day-circle {
+  background-color: rgba(255, 215, 0, 0.5);
+  border: 2px solid rgba(255, 215, 0, 0.8);
+  box-shadow: 
+    0 0 0 1px rgba(255, 215, 0, 0.4),
+    0 4px 12px rgba(255, 215, 0, 0.5),
+    inset 0 1px 3px rgba(255, 255, 255, 0.2);
+  filter: brightness(1.1) saturate(1.1);
+}
+
+.calendar-screen__day--yellow .calendar-screen__day-circle .calendar-screen__day-number {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Светло-голубой - цвет легенды с прозрачностью 50% и визуальными эффектами */
+.calendar-screen__day--blue .calendar-screen__day-circle {
+  background-color: rgba(135, 206, 235, 0.5);
+  border: 2px solid rgba(135, 206, 235, 0.8);
+  box-shadow: 
+    0 0 0 1px rgba(135, 206, 235, 0.4),
+    0 4px 12px rgba(135, 206, 235, 0.5),
+    inset 0 1px 3px rgba(255, 255, 255, 0.2);
+  filter: brightness(1.1) saturate(1.1);
+}
+
+.calendar-screen__day--blue .calendar-screen__day-circle .calendar-screen__day-number {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Оранжево-коралловый - цвет легенды с прозрачностью 50% и визуальными эффектами */
+.calendar-screen__day--orange .calendar-screen__day-circle {
+  background-color: rgba(255, 127, 80, 0.5);
+  border: 2px solid rgba(255, 127, 80, 0.8);
+  box-shadow: 
+    0 0 0 1px rgba(255, 127, 80, 0.4),
+    0 4px 12px rgba(255, 127, 80, 0.5),
+    inset 0 1px 3px rgba(255, 255, 255, 0.2);
+  filter: brightness(1.1) saturate(1.1);
+}
+
+.calendar-screen__day--orange .calendar-screen__day-circle .calendar-screen__day-number {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Моновыделение: объединяем соседние ячейки одного цвета */
+.calendar-screen__day--merged-left,
+.calendar-screen__day--merged-right {
+  aspect-ratio: unset !important;
+  min-height: 0;
+  align-self: stretch;
+  height: 100%;
+}
+
+.calendar-screen__day--merged-left {
+  margin-right: calc(-0.25rem - 2px) !important;
+  z-index: 1;
+  position: relative;
+}
+
+.calendar-screen__day--merged-right {
+  margin-left: calc(-0.25rem - 2px) !important;
+  z-index: 2;
+  position: relative;
+}
+
+/* Убираем псевдоэлемент ::before - используем перекрытие highlight элементов */
+
+.calendar-screen__day--merged-left.calendar-screen__day--merged-right {
+  margin-left: calc(-0.25rem - 2px) !important;
+  margin-right: calc(-0.25rem - 2px) !important;
+}
+
+/* Элемент выделения для моновыделения - расширяется за пределы ячейки для бесшовного соединения */
+.calendar-screen__day-merged-highlight {
+  position: absolute;
+  top: 50%;
+  left: calc(-0.25rem - 1px); /* Расширяем на gap + 1px для перекрытия */
+  right: calc(-0.25rem - 1px); /* Расширяем на gap + 1px для перекрытия */
+  transform: translateY(-50%);
+  height: 2rem; /* Компактная высота */
+  min-height: 2rem;
+  border-radius: 1rem;
+  z-index: 0;
+  pointer-events: none;
+  margin: 0;
+  transition: opacity 0.2s ease, background-color 0.2s ease, border 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  border: none;
+  /* Убираем все эффекты по умолчанию - применяем только к крайним ячейкам */
+  box-shadow: none;
+  filter: none;
+}
+
+/* Розовый/Пурпурный - моновыделение (цвет легенды с прозрачностью 50%) */
+.calendar-screen__day--pink.calendar-screen__day--merged-left,
+.calendar-screen__day--pink.calendar-screen__day--merged-right {
+  background-color: transparent !important;
+  position: relative;
+}
+
+.calendar-screen__day--pink .calendar-screen__day-merged-highlight {
+  background-color: rgba(255, 105, 180, 0.5);
+  /* Убираем границы и тени по умолчанию - применяем только для крайних ячеек */
+  border: none;
+  box-shadow: none;
+  filter: none;
+}
+
+/* Удалено - больше не используем ::before */
+
+/* Первая ячейка в группе (есть сосед справа, но нет слева) - добавляем границы и эффекты только с внешних сторон */
+.calendar-screen__day--pink.calendar-screen__day--merged-right:not(.calendar-screen__day--merged-left) .calendar-screen__day-merged-highlight {
+  border-top-left-radius: 1rem;
+  border-bottom-left-radius: 1rem;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  /* Убираем правую границу полностью для бесшовности */
+  border-right: none !important;
+  border-top: 2px solid rgba(255, 105, 180, 0.8);
+  border-bottom: 2px solid rgba(255, 105, 180, 0.8);
+  border-left: 2px solid rgba(255, 105, 180, 0.8);
+  /* Тени только слева, убираем правые тени чтобы не было стыка - также убираем внутреннюю тень для идентичности */
+  box-shadow: 
+    -4px 0 12px rgba(255, 105, 180, 0.5);
+  /* Убираем filter чтобы цвет был идентичен средним ячейкам */
+  filter: none !important;
+  /* Расширяем вправо до границы ячейки - не перекрываем gap, чтобы средняя ячейка полностью его покрыла */
+  right: 0 !important;
+  left: calc(-0.5rem - 1px) !important;
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+  z-index: 1;
+}
+
+/* Последняя ячейка в группе (есть сосед слева, но нет справа) - добавляем границы и эффекты только с внешних сторон */
+.calendar-screen__day--pink.calendar-screen__day--merged-left:not(.calendar-screen__day--merged-right) .calendar-screen__day-merged-highlight {
+  border-top-right-radius: 1rem;
+  border-bottom-right-radius: 1rem;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  /* Убираем левую границу полностью для бесшовности */
+  border-left: none !important;
+  border-top: 2px solid rgba(255, 105, 180, 0.8);
+  border-bottom: 2px solid rgba(255, 105, 180, 0.8);
+  border-right: 2px solid rgba(255, 105, 180, 0.8);
+  /* Тени только справа, убираем левые тени чтобы не было стыка - также убираем внутреннюю тень для идентичности */
+  box-shadow: 
+    4px 0 12px rgba(255, 105, 180, 0.5);
+  /* Убираем filter чтобы цвет был идентичен средним ячейкам */
+  filter: none !important;
+  /* Расширяем влево до границы ячейки - не перекрываем gap, чтобы средняя ячейка полностью его покрыла */
+  left: calc(-0.5rem - 1px) !important;
+  right: 0 !important;
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+  z-index: 2;
+}
+
+/* Средняя ячейка в группе (есть соседи и слева, и справа) - полностью убираем все границы и внешние эффекты */
+.calendar-screen__day--pink.calendar-screen__day--merged-left.calendar-screen__day--merged-right .calendar-screen__day-merged-highlight {
+  border-radius: 0;
+  border: none !important;
+  /* Убираем все тени для абсолютной идентичности - никаких визуальных отличий */
+  box-shadow: none !important;
+  filter: none !important;
+  /* Абсолютно идентичный цвет без каких-либо отличий */
+  background-color: rgba(255, 105, 180, 0.5) !important;
+  /* Расширяем так, чтобы полностью покрыть gap между ячейками и частично перекрыть соседние highlight элементы */
+  left: calc(-0.5rem - 3px) !important;
+  right: calc(-0.5rem - 3px) !important;
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+  /* Выше всех для создания единого визуального блока - перекрывает соединения */
+  z-index: 30;
+}
+
+.calendar-screen__day--pink.calendar-screen__day--merged-left .calendar-screen__day-number,
+.calendar-screen__day--pink.calendar-screen__day--merged-right .calendar-screen__day-number {
+  color: #1a1a1a;
+  font-weight: 500;
+  position: relative;
+  z-index: 3;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+/* Hover эффект для моноячеек - розовый - показываем маленький круг поверх моновыделения */
+.calendar-screen__day--pink.calendar-screen__day--merged-left:hover:not(:disabled) .calendar-screen__day-number,
+.calendar-screen__day--pink.calendar-screen__day--merged-right:hover:not(:disabled) .calendar-screen__day-number {
+  color: #ffffff;
+}
+
+.calendar-screen__day--pink.calendar-screen__day--merged-left:hover:not(:disabled)::after,
+.calendar-screen__day--pink.calendar-screen__day--merged-right:hover:not(:disabled)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: #ff69b4;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Золотисто-желтый - моновыделение (цвет легенды с прозрачностью 50%) */
+.calendar-screen__day--yellow.calendar-screen__day--merged-left,
+.calendar-screen__day--yellow.calendar-screen__day--merged-right {
+  background-color: transparent !important;
+  position: relative;
+}
+
+.calendar-screen__day--yellow .calendar-screen__day-merged-highlight {
+  background-color: rgba(255, 215, 0, 0.5);
+  border: none;
+  box-shadow: none;
+  filter: none;
+}
+
+/* Удалено - больше не используем ::before */
+
+/* Первая ячейка в группе (есть сосед справа, но нет слева) */
+.calendar-screen__day--yellow.calendar-screen__day--merged-right:not(.calendar-screen__day--merged-left) .calendar-screen__day-merged-highlight {
+  border-top-left-radius: 1rem;
+  border-bottom-left-radius: 1rem;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: none !important;
+  border-top: 2px solid rgba(255, 215, 0, 0.8);
+  border-bottom: 2px solid rgba(255, 215, 0, 0.8);
+  border-left: 2px solid rgba(255, 215, 0, 0.8);
+  box-shadow: -4px 0 12px rgba(255, 215, 0, 0.5);
+  filter: none !important;
+  right: 0 !important;
+  left: calc(-0.5rem - 1px) !important;
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+  z-index: 1;
+}
+
+/* Последняя ячейка в группе (есть сосед слева, но нет справа) */
+.calendar-screen__day--yellow.calendar-screen__day--merged-left:not(.calendar-screen__day--merged-right) .calendar-screen__day-merged-highlight {
+  border-top-right-radius: 1rem;
+  border-bottom-right-radius: 1rem;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: none !important;
+  border-top: 2px solid rgba(255, 215, 0, 0.8);
+  border-bottom: 2px solid rgba(255, 215, 0, 0.8);
+  border-right: 2px solid rgba(255, 215, 0, 0.8);
+  box-shadow: 4px 0 12px rgba(255, 215, 0, 0.5);
+  filter: none !important;
+  left: calc(-0.5rem - 1px) !important;
+  right: 0 !important;
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+  z-index: 2;
+}
+
+/* Средняя ячейка в группе (есть соседи и слева, и справа) */
+.calendar-screen__day--yellow.calendar-screen__day--merged-left.calendar-screen__day--merged-right .calendar-screen__day-merged-highlight {
+  border-radius: 0;
+  border: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  background-color: rgba(255, 215, 0, 0.5) !important;
+  left: calc(-0.5rem - 3px) !important;
+  right: calc(-0.5rem - 3px) !important;
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+  z-index: 30;
+}
+
+.calendar-screen__day--yellow.calendar-screen__day--merged-left .calendar-screen__day-number,
+.calendar-screen__day--yellow.calendar-screen__day--merged-right .calendar-screen__day-number {
+  color: #1a1a1a;
+  font-weight: 500;
+  position: relative;
+  z-index: 3;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+/* Hover эффект для моноячеек - желтый - показываем маленький круг поверх моновыделения */
+.calendar-screen__day--yellow.calendar-screen__day--merged-left:hover:not(:disabled) .calendar-screen__day-number,
+.calendar-screen__day--yellow.calendar-screen__day--merged-right:hover:not(:disabled) .calendar-screen__day-number {
+  color: #ffffff;
+}
+
+.calendar-screen__day--yellow.calendar-screen__day--merged-left:hover:not(:disabled)::after,
+.calendar-screen__day--yellow.calendar-screen__day--merged-right:hover:not(:disabled)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: #ffd700;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Светло-голубой - моновыделение (цвет легенды с прозрачностью 50%) */
+.calendar-screen__day--blue.calendar-screen__day--merged-left,
+.calendar-screen__day--blue.calendar-screen__day--merged-right {
+  background-color: transparent !important;
+  position: relative;
+}
+
+.calendar-screen__day--blue .calendar-screen__day-merged-highlight {
+  background-color: rgba(135, 206, 235, 0.5);
+  border: none;
+  box-shadow: none;
+  filter: none;
+}
+
+/* Удалено - больше не используем ::before */
+
+/* Первая ячейка в группе (есть сосед справа, но нет слева) */
+.calendar-screen__day--blue.calendar-screen__day--merged-right:not(.calendar-screen__day--merged-left) .calendar-screen__day-merged-highlight {
+  border-top-left-radius: 1rem;
+  border-bottom-left-radius: 1rem;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: none !important;
+  border-top: 2px solid rgba(135, 206, 235, 0.8);
+  border-bottom: 2px solid rgba(135, 206, 235, 0.8);
+  border-left: 2px solid rgba(135, 206, 235, 0.8);
+  box-shadow: -4px 0 12px rgba(135, 206, 235, 0.5);
+  filter: none !important;
+  right: 0 !important;
+  left: calc(-0.5rem - 1px) !important;
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+  z-index: 1;
+}
+
+/* Последняя ячейка в группе (есть сосед слева, но нет справа) */
+.calendar-screen__day--blue.calendar-screen__day--merged-left:not(.calendar-screen__day--merged-right) .calendar-screen__day-merged-highlight {
+  border-top-right-radius: 1rem;
+  border-bottom-right-radius: 1rem;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: none !important;
+  border-top: 2px solid rgba(135, 206, 235, 0.8);
+  border-bottom: 2px solid rgba(135, 206, 235, 0.8);
+  border-right: 2px solid rgba(135, 206, 235, 0.8);
+  box-shadow: 4px 0 12px rgba(135, 206, 235, 0.5);
+  filter: none !important;
+  left: calc(-0.5rem - 1px) !important;
+  right: 0 !important;
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+  z-index: 2;
+}
+
+/* Средняя ячейка в группе (есть соседи и слева, и справа) */
+.calendar-screen__day--blue.calendar-screen__day--merged-left.calendar-screen__day--merged-right .calendar-screen__day-merged-highlight {
+  border-radius: 0;
+  border: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  background-color: rgba(135, 206, 235, 0.5) !important;
+  left: calc(-0.5rem - 3px) !important;
+  right: calc(-0.5rem - 3px) !important;
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+  z-index: 30;
+}
+
+.calendar-screen__day--blue.calendar-screen__day--merged-left .calendar-screen__day-number,
+.calendar-screen__day--blue.calendar-screen__day--merged-right .calendar-screen__day-number {
+  color: #1a1a1a;
+  font-weight: 500;
+  position: relative;
+  z-index: 3;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+/* Hover эффект для моноячеек - голубой - показываем маленький круг поверх моновыделения */
+.calendar-screen__day--blue.calendar-screen__day--merged-left:hover:not(:disabled) .calendar-screen__day-number,
+.calendar-screen__day--blue.calendar-screen__day--merged-right:hover:not(:disabled) .calendar-screen__day-number {
+  color: #ffffff;
+}
+
+.calendar-screen__day--blue.calendar-screen__day--merged-left:hover:not(:disabled)::after,
+.calendar-screen__day--blue.calendar-screen__day--merged-right:hover:not(:disabled)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: #87ceeb;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Оранжево-коралловый - моновыделение (цвет легенды с прозрачностью 50%) */
+.calendar-screen__day--orange.calendar-screen__day--merged-left,
+.calendar-screen__day--orange.calendar-screen__day--merged-right {
+  background-color: transparent !important;
+  position: relative;
+}
+
+.calendar-screen__day--orange .calendar-screen__day-merged-highlight {
+  background-color: rgba(255, 127, 80, 0.5);
+  border: none;
+  box-shadow: none;
+  filter: none;
+}
+
+/* Удалено - больше не используем ::before */
+
+/* Первая ячейка в группе (есть сосед справа, но нет слева) */
+.calendar-screen__day--orange.calendar-screen__day--merged-right:not(.calendar-screen__day--merged-left) .calendar-screen__day-merged-highlight {
+  border-top-left-radius: 1rem;
+  border-bottom-left-radius: 1rem;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: none !important;
+  border-top: 2px solid rgba(255, 127, 80, 0.8);
+  border-bottom: 2px solid rgba(255, 127, 80, 0.8);
+  border-left: 2px solid rgba(255, 127, 80, 0.8);
+  box-shadow: -4px 0 12px rgba(255, 127, 80, 0.5);
+  filter: none !important;
+  right: 0 !important;
+  left: calc(-0.5rem - 1px) !important;
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+  z-index: 1;
+}
+
+/* Последняя ячейка в группе (есть сосед слева, но нет справа) */
+.calendar-screen__day--orange.calendar-screen__day--merged-left:not(.calendar-screen__day--merged-right) .calendar-screen__day-merged-highlight {
+  border-top-right-radius: 1rem;
+  border-bottom-right-radius: 1rem;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: none !important;
+  border-top: 2px solid rgba(255, 127, 80, 0.8);
+  border-bottom: 2px solid rgba(255, 127, 80, 0.8);
+  border-right: 2px solid rgba(255, 127, 80, 0.8);
+  box-shadow: 4px 0 12px rgba(255, 127, 80, 0.5);
+  filter: none !important;
+  left: calc(-0.5rem - 1px) !important;
+  right: 0 !important;
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+  z-index: 2;
+}
+
+/* Средняя ячейка в группе (есть соседи и слева, и справа) */
+.calendar-screen__day--orange.calendar-screen__day--merged-left.calendar-screen__day--merged-right .calendar-screen__day-merged-highlight {
+  border-radius: 0;
+  border: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  background-color: rgba(255, 127, 80, 0.5) !important;
+  left: calc(-0.5rem - 3px) !important;
+  right: calc(-0.5rem - 3px) !important;
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+  z-index: 30;
+}
+
+.calendar-screen__day--orange.calendar-screen__day--merged-left .calendar-screen__day-number,
+.calendar-screen__day--orange.calendar-screen__day--merged-right .calendar-screen__day-number {
+  color: #1a1a1a;
+  font-weight: 500;
+  position: relative;
+  z-index: 3;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+/* Hover эффект для моноячеек - оранжевый - показываем маленький круг поверх моновыделения */
+.calendar-screen__day--orange.calendar-screen__day--merged-left:hover:not(:disabled) .calendar-screen__day-number,
+.calendar-screen__day--orange.calendar-screen__day--merged-right:hover:not(:disabled) .calendar-screen__day-number {
+  color: #ffffff;
+}
+
+.calendar-screen__day--orange.calendar-screen__day--merged-left:hover:not(:disabled)::after,
+.calendar-screen__day--orange.calendar-screen__day--merged-right:hover:not(:disabled)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: #ff7f50;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Список событий */
+.calendar-screen__events {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: 100px;
+  padding: 0 0.25rem;
+}
+
+.calendar-screen__events-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.calendar-screen__events-empty-text {
+  color: #475569;
+  margin: 0;
+  font-size: 0.9375rem !important; /* 15px как в Telegram */
+}
+
+.calendar-screen__event {
+  display: flex;
+  align-items: center;
+  min-height: 52px; /* Telegram стандарт */
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+  position: relative;
+  overflow: visible;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.calendar-screen__event:last-child {
+  border-bottom: none;
+}
+
+.calendar-screen__event-date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.calendar-screen__event-date-text {
+  color: #ffffff;
+  font-weight: 600;
+  margin: 0;
+  font-size: 0.8125rem !important; /* 13px как в Telegram */
+}
+
+.calendar-screen__event-date--pink {
+  background-color: #ff69b4;
+}
+
+.calendar-screen__event-date--yellow {
+  background-color: #ffd700;
+}
+
+.calendar-screen__event-date--blue {
+  background-color: #87ceeb;
+}
+
+.calendar-screen__event-date--orange {
+  background-color: #ff7f50;
+}
+
+.calendar-screen__event-content {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.calendar-screen__event-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.calendar-screen__event-title {
+  color: #334155;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 0.9375rem !important; /* 15px как в Telegram */
+  font-weight: 400 !important;
+}
+
+.calendar-screen__event-time {
+  color: #475569;
+  opacity: 1;
+  flex-shrink: 0;
+  margin: 0;
+  font-size: 0.8125rem !important; /* 13px как в Telegram */
+}
+
+.calendar-screen__event-notification {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+/* Градиенты для событий - убираем, используем плоский дизайн */
+.calendar-screen__event--pink {
+  background: transparent;
+}
+
+.calendar-screen__event--yellow {
+  background: transparent;
+}
+
+.calendar-screen__event--blue {
+  background: transparent;
+}
+
+.calendar-screen__event--orange {
+  background: transparent;
+}
+
+.calendar-screen__event:hover {
+  background: rgba(123, 104, 238, 0.15);
+}

@@ -1,0 +1,64 @@
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.toggle__label {
+  flex: 1;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #334155;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle__switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  background-color: #cbd5e1;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.toggle__switch:hover:not(:disabled) {
+  background-color: #94a3b8;
+}
+
+.toggle__switch--checked {
+  background-color: #3b82f6;
+}
+
+.toggle__switch--checked:hover:not(:disabled) {
+  background-color: #2563eb;
+}
+
+.toggle__switch--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.toggle__slider {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.toggle__switch--checked .toggle__slider {
+  transform: translateX(20px);
+}
+

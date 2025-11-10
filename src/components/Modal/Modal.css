@@ -13,6 +13,7 @@
   animation: fadeIn 0.2s ease-out;
 }
 
+
 .modal-overlay--fullscreen {
   padding: 0;
   align-items: stretch;
@@ -47,7 +48,7 @@
   height: 100%;
   border-radius: 0;
   box-shadow: none;
-  background: rgba(255, 255, 255, 0.6);
+  background: linear-gradient(180deg,#ffffff 0%, #cae5fd 50%, #3873ab 100%);
 }
 
 @keyframes slideUp {
@@ -74,6 +75,12 @@
   color: #334155;
 }
 
+.modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .modal-close {
   background: none;
   border: none;
@@ -92,9 +99,37 @@
   color: #6366f1;
 }
 
+.modal-header-add {
+  background: none;
+  border: none;
+  color: #475569;
+  cursor: pointer;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+}
+
+.modal-header-add:hover {
+  background: rgba(212, 165, 116, 0.15);
+  color: #d4a574;
+}
+
 .modal-body {
   padding: 1.5rem;
   overflow-y: auto;
   flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.modal-content--fullscreen .modal-body {
+  padding: 0;
+}
+
+.modal-content--fullscreen .modal-header {
+  padding: 0.5rem 0.75rem;
 }
 

@@ -66,3 +66,28 @@
   font-size: 0.75rem !important; /* 12px */
 }
 
+.chat-message {
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.chat-message--swiped {
+  transform: translateX(-60px);
+}
+
+.chat-message__delete {
+  position: absolute;
+  right: -50px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: #ef4444;
+  border-radius: 50%;
+  color: white;
+  z-index: 1;
+}
+

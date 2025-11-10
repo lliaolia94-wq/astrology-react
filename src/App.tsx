@@ -1,7 +1,9 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
+import { useSwipeable } from 'react-swipeable';
 import { MessageCircle, Calendar, Star, User } from 'lucide-react';
-import { BottomNavigation, NavigationItem } from './components';
+import { BottomNavigation } from './components';
+import type { NavigationItem } from './components/BottomNavigation';
 import { ChatScreen, CalendarScreen, TemplatesScreen, ProfileScreen } from './screens';
 import './App.css';
 
@@ -29,8 +31,28 @@ const AppContent: React.FC = () => {
     navigate(path);
   };
 
+  const handleSwipeLeft = () => {
+    const currentIndex = navigationItems.findIndex(item => item.id === getActiveItemId());
+    if (currentIndex < navigationItems.length - 1) {
+      navigate(navigationItems[currentIndex + 1].path);
+    }
+  };
+
+  const handleSwipeRight = () => {
+    const currentIndex = navigationItems.findIndex(item => item.id === getActiveItemId());
+    if (currentIndex > 0) {
+      navigate(navigationItems[currentIndex - 1].path);
+    }
+  };
+
+  const swipeHandlers = useSwipeable({
+    onSwipedLeft: handleSwipeLeft,
+    onSwipedRight: handleSwipeRight,
+    trackMouse: true,
+  });
+
   return (
-    <div className="app">
+    <div className="app" {...swipeHandlers}>
       <Routes>
         <Route path="/" element={<ChatScreen />} />
         <Route path="/calendar" element={<CalendarScreen />} />

@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
+import { useSwipeable } from 'react-swipeable';
 import { ChevronDown } from 'lucide-react';
 import { Typography } from '../../design-system/components';
 import './CalendarScreen.css';
@@ -244,6 +245,34 @@ export const CalendarScreen: React.FC = () => {
     }
   };
 
+  const handleSwipeLeft = () => {
+    // Переход к следующему месяцу
+    if (selectedMonth === 11) {
+      setSelectedMonth(0);
+      setSelectedYear(selectedYear + 1);
+    } else {
+      setSelectedMonth(selectedMonth + 1);
+    }
+    setSelectedDay(null);
+  };
+
+  const handleSwipeRight = () => {
+    // Переход к предыдущему месяцу
+    if (selectedMonth === 0) {
+      setSelectedMonth(11);
+      setSelectedYear(selectedYear - 1);
+    } else {
+      setSelectedMonth(selectedMonth - 1);
+    }
+    setSelectedDay(null);
+  };
+
+  const swipeHandlers = useSwipeable({
+    onSwipedLeft: handleSwipeLeft,
+    onSwipedRight: handleSwipeRight,
+    trackMouse: true,
+  });
+
   // Закрываем выпадающий список при клике вне его
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -270,7 +299,7 @@ export const CalendarScreen: React.FC = () => {
   }, [isYearDropdownOpen]);
 
   return (
-    <div className="calendar-screen">
+    <div className="calendar-screen" {...swipeHandlers}>
       {/* Панель выбора года */}
       <div className="calendar-screen__year-selector">
         <button

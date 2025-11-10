@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useSwipeable } from 'react-swipeable';
 import { Calendar, Briefcase, Heart, Sparkles, HeartPulse, Users, Search, Star } from 'lucide-react';
 import { Typography } from '../../design-system/components';
 import { Chip } from '../../components';
@@ -82,6 +83,16 @@ export const TemplatesScreen: React.FC = () => {
     // Переход в чат с предзаполненным запросом
   };
 
+  const handleTemplateToggleFavorite = (templateId: string) => {
+    // Переключение избранного для шаблона
+    console.log('Toggle favorite:', templateId);
+  };
+
+  const handleSwipeLeft = (templateId: string) => {
+    // При свайпе влево переключаем избранное
+    handleTemplateToggleFavorite(templateId);
+  };
+
   return (
     <div className="templates-screen">
       <header className="templates-screen__header">
@@ -116,11 +127,18 @@ export const TemplatesScreen: React.FC = () => {
 
       {/* Список шаблонов */}
       <div className="templates-screen__list">
-        {filteredTemplates.map((template) => (
+        {filteredTemplates.map((template) => {
+          const swipeHandlers = useSwipeable({
+            onSwipedLeft: () => handleSwipeLeft(template.id),
+            trackMouse: true,
+          });
+
+          return (
           <div
             key={template.id}
             className="templates-screen__template"
             onClick={() => handleTemplateClick(template)}
+            {...swipeHandlers}
           >
             <div className="templates-screen__template-icon">{template.icon}</div>
             <div className="templates-screen__template-content">
@@ -138,7 +156,8 @@ export const TemplatesScreen: React.FC = () => {
               <Star size={20} className="templates-screen__template-favorite" fill="currentColor" />
             )}
           </div>
-        ))}
+          );
+        })}
       </div>
 
       {filteredTemplates.length === 0 && (

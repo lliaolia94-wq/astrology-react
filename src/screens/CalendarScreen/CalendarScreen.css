@@ -1,7 +1,7 @@
 .calendar-screen {
   padding: 0.5rem;
   padding-bottom: 100px;
-  background: linear-gradient(180deg, #b4c4d8 0%, #6c83a9 50%, #3e4e64 100%);
+  background: linear-gradient(180deg,#ffffff 0%, #cae5fd 50%, #3873ab 100%);
   min-height: 100vh;
 }
 
@@ -59,7 +59,7 @@
 }
 
 .calendar-screen__year-button:hover .calendar-screen__year-icon {
-  color: #6366f1;
+  color: #d4a574;
 }
 
 .calendar-screen__year-dropdown {
@@ -117,15 +117,15 @@
 }
 
 .calendar-screen__year-option:hover {
-  background-color: rgba(123, 104, 238, 0.15);
+  background-color: rgba(212, 165, 116, 0.15);
 }
 
 .calendar-screen__year-option--active {
-  background-color: rgba(123, 104, 238, 0.2);
+  background-color: rgba(212, 165, 116, 0.2);
 }
 
 .calendar-screen__year-option--active:hover {
-  background-color: rgba(123, 104, 238, 0.25);
+  background-color: rgba(212, 165, 116, 0.25);
 }
 
 .calendar-screen__year-option-text {
@@ -142,7 +142,7 @@
 
 .calendar-screen__year-option--active .calendar-screen__year-option-text {
   font-weight: 600;
-  color: #6366f1;
+  color: #d4a574;
 }
 
 /* Прокрутка месяцев */
@@ -241,7 +241,7 @@
 
 .calendar-screen__month-item--current:hover .calendar-screen__month-text {
   opacity: 1;
-  color: #6366f1;
+  color: #d4a574;
 }
 
 .calendar-screen__grid {
@@ -294,19 +294,19 @@
 
 /* Hover эффект для ячеек с событиями (одиночные, не объединенные) - круг окрашивается в цвет события */
 .calendar-screen__day--pink:hover:not(:disabled):not(.calendar-screen__day--merged-left):not(.calendar-screen__day--merged-right) .calendar-screen__day-circle {
-  background-color: #ff69b4 !important;
+  background-color: #b91c1c !important;
 }
 
 .calendar-screen__day--yellow:hover:not(:disabled):not(.calendar-screen__day--merged-left):not(.calendar-screen__day--merged-right) .calendar-screen__day-circle {
-  background-color: #ffd700 !important;
+  background-color: #ca8a04 !important;
 }
 
 .calendar-screen__day--blue:hover:not(:disabled):not(.calendar-screen__day--merged-left):not(.calendar-screen__day--merged-right) .calendar-screen__day-circle {
-  background-color: #87ceeb !important;
+  background-color: #16a34a !important;
 }
 
 .calendar-screen__day--orange:hover:not(:disabled):not(.calendar-screen__day--merged-left):not(.calendar-screen__day--merged-right) .calendar-screen__day-circle {
-  background-color: #ff7f50 !important;
+  background-color: #991b1b !important;
 }
 
 /* Hover эффект для ячеек без событий - обведенный круг */
@@ -335,7 +335,7 @@
 
 /* Выбранный день */
 .calendar-screen__day--selected {
-  outline: 2px solid #6366f1;
+  outline: 2px solid #d4a574;
   outline-offset: 2px;
 }
 
@@ -370,11 +370,11 @@
 
 /* Розовый/Пурпурный - цвет легенды с прозрачностью 50% и визуальными эффектами */
 .calendar-screen__day--pink .calendar-screen__day-circle {
-  background-color: rgba(255, 105, 180, 0.5);
-  border: 2px solid rgba(255, 105, 180, 0.8);
+  background-color: rgba(185, 28, 28, 0.5);
+  border: 2px solid rgba(185, 28, 28, 0.8);
   box-shadow: 
-    0 0 0 1px rgba(255, 105, 180, 0.4),
-    0 4px 12px rgba(255, 105, 180, 0.5),
+    0 0 0 1px rgba(185, 28, 28, 0.4),
+    0 4px 12px rgba(185, 28, 28, 0.5),
     inset 0 1px 3px rgba(255, 255, 255, 0.2);
   filter: brightness(1.1) saturate(1.1);
 }
@@ -385,11 +385,11 @@
 
 /* Золотисто-желтый - цвет легенды с прозрачностью 50% и визуальными эффектами */
 .calendar-screen__day--yellow .calendar-screen__day-circle {
-  background-color: rgba(255, 215, 0, 0.5);
-  border: 2px solid rgba(255, 215, 0, 0.8);
+  background-color: rgba(202, 138, 4, 0.5);
+  border: 2px solid rgba(202, 138, 4, 0.8);
   box-shadow: 
-    0 0 0 1px rgba(255, 215, 0, 0.4),
-    0 4px 12px rgba(255, 215, 0, 0.5),
+    0 0 0 1px rgba(202, 138, 4, 0.4),
+    0 4px 12px rgba(202, 138, 4, 0.5),
     inset 0 1px 3px rgba(255, 255, 255, 0.2);
   filter: brightness(1.1) saturate(1.1);
 }
@@ -400,11 +400,11 @@
 
 /* Светло-голубой - цвет легенды с прозрачностью 50% и визуальными эффектами */
 .calendar-screen__day--blue .calendar-screen__day-circle {
-  background-color: rgba(135, 206, 235, 0.5);
-  border: 2px solid rgba(135, 206, 235, 0.8);
+  background-color: rgba(22, 163, 74, 0.5);
+  border: 2px solid rgba(22, 163, 74, 0.8);
   box-shadow: 
-    0 0 0 1px rgba(135, 206, 235, 0.4),
-    0 4px 12px rgba(135, 206, 235, 0.5),
+    0 0 0 1px rgba(22, 163, 74, 0.4),
+    0 4px 12px rgba(22, 163, 74, 0.5),
     inset 0 1px 3px rgba(255, 255, 255, 0.2);
   filter: brightness(1.1) saturate(1.1);
 }
@@ -415,11 +415,11 @@
 
 /* Оранжево-коралловый - цвет легенды с прозрачностью 50% и визуальными эффектами */
 .calendar-screen__day--orange .calendar-screen__day-circle {
-  background-color: rgba(255, 127, 80, 0.5);
-  border: 2px solid rgba(255, 127, 80, 0.8);
+  background-color: rgba(153, 27, 27, 0.5);
+  border: 2px solid rgba(153, 27, 27, 0.8);
   box-shadow: 
-    0 0 0 1px rgba(255, 127, 80, 0.4),
-    0 4px 12px rgba(255, 127, 80, 0.5),
+    0 0 0 1px rgba(153, 27, 27, 0.4),
+    0 4px 12px rgba(153, 27, 27, 0.5),
     inset 0 1px 3px rgba(255, 255, 255, 0.2);
   filter: brightness(1.1) saturate(1.1);
 }
@@ -484,7 +484,7 @@
 }
 
 .calendar-screen__day--pink .calendar-screen__day-merged-highlight {
-  background-color: rgba(255, 105, 180, 0.5);
+  background-color: rgba(185, 28, 28, 0.5);
   /* Убираем границы и тени по умолчанию - применяем только для крайних ячеек */
   border: none;
   box-shadow: none;
@@ -501,12 +501,12 @@
   border-bottom-right-radius: 0;
   /* Убираем правую границу полностью для бесшовности */
   border-right: none !important;
-  border-top: 2px solid rgba(255, 105, 180, 0.8);
-  border-bottom: 2px solid rgba(255, 105, 180, 0.8);
-  border-left: 2px solid rgba(255, 105, 180, 0.8);
+  border-top: 2px solid rgba(185, 28, 28, 0.8);
+  border-bottom: 2px solid rgba(185, 28, 28, 0.8);
+  border-left: 2px solid rgba(185, 28, 28, 0.8);
   /* Тени только слева, убираем правые тени чтобы не было стыка - также убираем внутреннюю тень для идентичности */
   box-shadow: 
-    -4px 0 12px rgba(255, 105, 180, 0.5);
+    -4px 0 12px rgba(185, 28, 28, 0.5);
   /* Убираем filter чтобы цвет был идентичен средним ячейкам */
   filter: none !important;
   /* Расширяем вправо до границы ячейки - не перекрываем gap, чтобы средняя ячейка полностью его покрыла */
@@ -525,12 +525,12 @@
   border-bottom-left-radius: 0;
   /* Убираем левую границу полностью для бесшовности */
   border-left: none !important;
-  border-top: 2px solid rgba(255, 105, 180, 0.8);
-  border-bottom: 2px solid rgba(255, 105, 180, 0.8);
-  border-right: 2px solid rgba(255, 105, 180, 0.8);
+  border-top: 2px solid rgba(185, 28, 28, 0.8);
+  border-bottom: 2px solid rgba(185, 28, 28, 0.8);
+  border-right: 2px solid rgba(185, 28, 28, 0.8);
   /* Тени только справа, убираем левые тени чтобы не было стыка - также убираем внутреннюю тень для идентичности */
   box-shadow: 
-    4px 0 12px rgba(255, 105, 180, 0.5);
+    4px 0 12px rgba(185, 28, 28, 0.5);
   /* Убираем filter чтобы цвет был идентичен средним ячейкам */
   filter: none !important;
   /* Расширяем влево до границы ячейки - не перекрываем gap, чтобы средняя ячейка полностью его покрыла */
@@ -549,7 +549,7 @@
   box-shadow: none !important;
   filter: none !important;
   /* Абсолютно идентичный цвет без каких-либо отличий */
-  background-color: rgba(255, 105, 180, 0.5) !important;
+  background-color: rgba(185, 28, 28, 0.5) !important;
   /* Расширяем так, чтобы полностью покрыть gap между ячейками и частично перекрыть соседние highlight элементы */
   left: calc(-0.5rem - 3px) !important;
   right: calc(-0.5rem - 3px) !important;
@@ -584,7 +584,7 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;
-  background-color: #ff69b4;
+  background-color: #b91c1c;
   z-index: 1;
   pointer-events: none;
 }
@@ -597,7 +597,7 @@
 }
 
 .calendar-screen__day--yellow .calendar-screen__day-merged-highlight {
-  background-color: rgba(255, 215, 0, 0.5);
+  background-color: rgba(202, 138, 4, 0.5);
   border: none;
   box-shadow: none;
   filter: none;
@@ -612,10 +612,10 @@
   border-top-right-radius: 0;
   border-bottom-right-radius: 0;
   border-right: none !important;
-  border-top: 2px solid rgba(255, 215, 0, 0.8);
-  border-bottom: 2px solid rgba(255, 215, 0, 0.8);
-  border-left: 2px solid rgba(255, 215, 0, 0.8);
-  box-shadow: -4px 0 12px rgba(255, 215, 0, 0.5);
+  border-top: 2px solid rgba(202, 138, 4, 0.8);
+  border-bottom: 2px solid rgba(202, 138, 4, 0.8);
+  border-left: 2px solid rgba(202, 138, 4, 0.8);
+  box-shadow: -4px 0 12px rgba(202, 138, 4, 0.5);
   filter: none !important;
   right: 0 !important;
   left: calc(-0.5rem - 1px) !important;
@@ -631,10 +631,10 @@
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
   border-left: none !important;
-  border-top: 2px solid rgba(255, 215, 0, 0.8);
-  border-bottom: 2px solid rgba(255, 215, 0, 0.8);
-  border-right: 2px solid rgba(255, 215, 0, 0.8);
-  box-shadow: 4px 0 12px rgba(255, 215, 0, 0.5);
+  border-top: 2px solid rgba(202, 138, 4, 0.8);
+  border-bottom: 2px solid rgba(202, 138, 4, 0.8);
+  border-right: 2px solid rgba(202, 138, 4, 0.8);
+  box-shadow: 4px 0 12px rgba(202, 138, 4, 0.5);
   filter: none !important;
   left: calc(-0.5rem - 1px) !important;
   right: 0 !important;
@@ -649,7 +649,7 @@
   border: none !important;
   box-shadow: none !important;
   filter: none !important;
-  background-color: rgba(255, 215, 0, 0.5) !important;
+  background-color: rgba(202, 138, 4, 0.5) !important;
   left: calc(-0.5rem - 3px) !important;
   right: calc(-0.5rem - 3px) !important;
   height: 2.5rem !important;
@@ -682,7 +682,7 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;
-  background-color: #ffd700;
+  background-color: #ca8a04;
   z-index: 1;
   pointer-events: none;
 }
@@ -695,7 +695,7 @@
 }
 
 .calendar-screen__day--blue .calendar-screen__day-merged-highlight {
-  background-color: rgba(135, 206, 235, 0.5);
+  background-color: rgba(22, 163, 74, 0.5);
   border: none;
   box-shadow: none;
   filter: none;
@@ -710,10 +710,10 @@
   border-top-right-radius: 0;
   border-bottom-right-radius: 0;
   border-right: none !important;
-  border-top: 2px solid rgba(135, 206, 235, 0.8);
-  border-bottom: 2px solid rgba(135, 206, 235, 0.8);
-  border-left: 2px solid rgba(135, 206, 235, 0.8);
-  box-shadow: -4px 0 12px rgba(135, 206, 235, 0.5);
+  border-top: 2px solid rgba(22, 163, 74, 0.8);
+  border-bottom: 2px solid rgba(22, 163, 74, 0.8);
+  border-left: 2px solid rgba(22, 163, 74, 0.8);
+  box-shadow: -4px 0 12px rgba(22, 163, 74, 0.5);
   filter: none !important;
   right: 0 !important;
   left: calc(-0.5rem - 1px) !important;
@@ -729,10 +729,10 @@
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
   border-left: none !important;
-  border-top: 2px solid rgba(135, 206, 235, 0.8);
-  border-bottom: 2px solid rgba(135, 206, 235, 0.8);
-  border-right: 2px solid rgba(135, 206, 235, 0.8);
-  box-shadow: 4px 0 12px rgba(135, 206, 235, 0.5);
+  border-top: 2px solid rgba(22, 163, 74, 0.8);
+  border-bottom: 2px solid rgba(22, 163, 74, 0.8);
+  border-right: 2px solid rgba(22, 163, 74, 0.8);
+  box-shadow: 4px 0 12px rgba(22, 163, 74, 0.5);
   filter: none !important;
   left: calc(-0.5rem - 1px) !important;
   right: 0 !important;
@@ -747,7 +747,7 @@
   border: none !important;
   box-shadow: none !important;
   filter: none !important;
-  background-color: rgba(135, 206, 235, 0.5) !important;
+  background-color: rgba(22, 163, 74, 0.5) !important;
   left: calc(-0.5rem - 3px) !important;
   right: calc(-0.5rem - 3px) !important;
   height: 2.5rem !important;
@@ -780,7 +780,7 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;
-  background-color: #87ceeb;
+  background-color: #16a34a;
   z-index: 1;
   pointer-events: none;
 }
@@ -793,7 +793,7 @@
 }
 
 .calendar-screen__day--orange .calendar-screen__day-merged-highlight {
-  background-color: rgba(255, 127, 80, 0.5);
+  background-color: rgba(153, 27, 27, 0.5);
   border: none;
   box-shadow: none;
   filter: none;
@@ -808,10 +808,10 @@
   border-top-right-radius: 0;
   border-bottom-right-radius: 0;
   border-right: none !important;
-  border-top: 2px solid rgba(255, 127, 80, 0.8);
-  border-bottom: 2px solid rgba(255, 127, 80, 0.8);
-  border-left: 2px solid rgba(255, 127, 80, 0.8);
-  box-shadow: -4px 0 12px rgba(255, 127, 80, 0.5);
+  border-top: 2px solid rgba(153, 27, 27, 0.8);
+  border-bottom: 2px solid rgba(153, 27, 27, 0.8);
+  border-left: 2px solid rgba(153, 27, 27, 0.8);
+  box-shadow: -4px 0 12px rgba(153, 27, 27, 0.5);
   filter: none !important;
   right: 0 !important;
   left: calc(-0.5rem - 1px) !important;
@@ -827,10 +827,10 @@
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
   border-left: none !important;
-  border-top: 2px solid rgba(255, 127, 80, 0.8);
-  border-bottom: 2px solid rgba(255, 127, 80, 0.8);
-  border-right: 2px solid rgba(255, 127, 80, 0.8);
-  box-shadow: 4px 0 12px rgba(255, 127, 80, 0.5);
+  border-top: 2px solid rgba(153, 27, 27, 0.8);
+  border-bottom: 2px solid rgba(153, 27, 27, 0.8);
+  border-right: 2px solid rgba(153, 27, 27, 0.8);
+  box-shadow: 4px 0 12px rgba(153, 27, 27, 0.5);
   filter: none !important;
   left: calc(-0.5rem - 1px) !important;
   right: 0 !important;
@@ -845,7 +845,7 @@
   border: none !important;
   box-shadow: none !important;
   filter: none !important;
-  background-color: rgba(255, 127, 80, 0.5) !important;
+  background-color: rgba(153, 27, 27, 0.5) !important;
   left: calc(-0.5rem - 3px) !important;
   right: calc(-0.5rem - 3px) !important;
   height: 2.5rem !important;
@@ -878,7 +878,7 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;
-  background-color: #ff7f50;
+  background-color: #991b1b;
   z-index: 1;
   pointer-events: none;
 }
@@ -941,19 +941,19 @@
 }
 
 .calendar-screen__event-date--pink {
-  background-color: #ff69b4;
+  background-color: #b91c1c;
 }
 
 .calendar-screen__event-date--yellow {
-  background-color: #ffd700;
+  background-color: #ca8a04;
 }
 
 .calendar-screen__event-date--blue {
-  background-color: #87ceeb;
+  background-color: #16a34a;
 }
 
 .calendar-screen__event-date--orange {
-  background-color: #ff7f50;
+  background-color: #991b1b;
 }
 
 .calendar-screen__event-content {
@@ -1015,5 +1015,5 @@
 }
 
 .calendar-screen__event:hover {
-  background: rgba(123, 104, 238, 0.15);
+  background: rgba(212, 165, 116, 0.15);
 }

@@ -28,32 +28,32 @@
 
 .chip--outlined {
   background-color: transparent;
-  border-color: #6366f1;
-  color: #6366f1;
+  border-color: #d4a574;
+  color: #d4a574;
 }
 
 .chip--outlined:hover {
-  background-color: rgba(123, 104, 238, 0.15);
-  border-color: #8b5cf6;
+  background-color: rgba(212, 165, 116, 0.15);
+  border-color: #c9a082;
 }
 
 .chip--outlined .chip__icon {
-  color: #6366f1;
+  color: #d4a574;
 }
 
 .chip--outlined:hover .chip__icon {
-  color: #8b5cf6;
+  color: #c9a082;
 }
 
 .chip--filled {
-  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-  border-color: #6366f1;
+  background: linear-gradient(135deg, #d4a574 0%, #c9a082 100%);
+  border-color: #d4a574;
   color: #ffffff;
   box-shadow: none;
 }
 
 .chip--filled:hover {
-  background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  background: linear-gradient(135deg, #c9a082 0%, #d4a574 100%);
   box-shadow: none;
 }
 

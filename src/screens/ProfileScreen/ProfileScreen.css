@@ -1,7 +1,7 @@
 .profile-screen {
   padding: 0.5rem;
   padding-bottom: 100px;
-  background: linear-gradient(180deg,#b4c4d8 0%, #6c83a9 50%, #3e4e64 100%);
+  background: linear-gradient(180deg,#ffffff 0%, #cae5fd 50%, #3873ab 100%);
   min-height: 100vh;
 }
 
@@ -22,24 +22,49 @@
   flex-direction: column;
   align-items: center;
   padding: 1rem 0.75rem;
-  background: rgba(255, 255, 255, 0.6);
+  background: #ffffff;
+  background-image: url('/astrology-pattern.svg');
+  background-size: 300px 300px;
+  background-repeat: repeat;
   border-radius: 0;
   margin-bottom: 0;
   border: none;
   border-bottom: 1px solid rgba(148, 163, 184, 0.3);
   box-shadow: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-screen__user-info::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.75);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.profile-screen__user-info > * {
+  position: relative;
+  z-index: 1;
 }
 
 .profile-screen__avatar {
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  background: linear-gradient(135deg, #d4a574 0%, #c9a082 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 0.75rem;
-  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+  box-shadow: 
+    0 2px 8px rgba(212, 165, 116, 0.4),
+    0 4px 16px rgba(212, 165, 116, 0.3),
+    0 0 24px rgba(201, 160, 130, 0.2);
 }
 
 .profile-screen__avatar-icon {
@@ -85,11 +110,11 @@
 }
 
 .profile-screen__menu-item:hover {
-  background: rgba(177, 188, 239, 0.25);
-  border-color: rgba(177, 188, 239, 0.4);
+  background: rgba(212, 165, 116, 0.25);
+  border-color: rgba(212, 165, 116, 0.4);
   box-shadow: 
-    0 0 0 1px rgba(177, 188, 239, 0.3),
-    0 4px 16px rgba(177, 188, 239, 0.4),
+    0 0 0 1px rgba(212, 165, 116, 0.3),
+    0 4px 16px rgba(212, 165, 116, 0.4),
     0 0 24px rgba(255, 255, 255, 0.3),
     inset 0 1px 3px rgba(255, 255, 255, 0.3);
   filter: brightness(1.05);
@@ -184,11 +209,11 @@
 }
 
 .profile-screen__submenu-item:hover {
-  background: rgba(79, 70, 229, 0.25);
-  border-color: rgba(79, 70, 229, 0.4);
+  background: rgba(201, 160, 130, 0.25);
+  border-color: rgba(201, 160, 130, 0.4);
   box-shadow: 
-    0 0 0 1px rgba(79, 70, 229, 0.3),
-    0 4px 16px rgba(79, 70, 229, 0.4),
+    0 0 0 1px rgba(201, 160, 130, 0.3),
+    0 4px 16px rgba(201, 160, 130, 0.4),
     0 0 24px rgba(255, 255, 255, 0.3),
     inset 0 1px 3px rgba(255, 255, 255, 0.3);
   filter: brightness(1.05);
@@ -207,7 +232,7 @@
 }
 
 .profile-screen__submenu-icon {
-  color: #6366f1;
+  color: #d4a574;
   flex-shrink: 0;
   width: 18px;
   height: 18px;
@@ -223,10 +248,10 @@
 }
 
 .profile-screen__submenu-value {
-  color: #6366f1;
+  color: #d4a574;
   margin: 0;
   text-decoration: underline;
-  text-decoration-color: rgba(99, 102, 241, 0.4);
+  text-decoration-color: rgba(212, 165, 116, 0.4);
   text-underline-offset: 3px;
   transition: all 0.2s;
   word-break: break-word;
@@ -245,12 +270,12 @@
 }
 
 .profile-screen__submenu-item:hover .profile-screen__submenu-value {
-  color: #4f46e5;
-  text-decoration-color: rgba(79, 70, 229, 0.6);
+  color: #c9a082;
+  text-decoration-color: rgba(201, 160, 130, 0.6);
 }
 
 .profile-screen__submenu-item:hover .profile-screen__submenu-value--location {
-  color: #6366f1;
+  color: #d4a574;
 }
 
 /* Обертка для значения времени рождения с галочкой */
@@ -267,18 +292,21 @@
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
+  pointer-events: auto;
+  flex-shrink: 0;
 }
 
 .profile-screen__rectified-icon {
   color: #94a3b8;
   flex-shrink: 0;
-  transition: color 0.2s;
-  width: 18px; /* Telegram-like size */
-  height: 18px; /* Telegram-like size */
+  transition: color 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+  width: 18px;
+  height: 18px;
 }
 
 .profile-screen__rectified-icon--active {
-  color: #059669;
+  color: #ffffff;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6)) drop-shadow(0 0 16px rgba(255, 255, 255, 0.4));
 }
 
 .profile-screen__rectified-text {
@@ -327,8 +355,8 @@
 
 .profile-screen__edit-input:focus {
   outline: none;
-  border-color: #6366f1;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  border-color: #d4a574;
+  box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.1);
 }
 
 .profile-screen__edit-input::placeholder {
@@ -351,96 +379,252 @@
 
 .profile-screen__my-data-item {
   display: flex;
-  align-items: center;
-  min-height: 52px;
-  gap: 0.75rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
   padding: 0.75rem;
   background: transparent;
   border: none;
   border-bottom: 1px solid rgba(148, 163, 184, 0.3);
   border-radius: 0;
-  cursor: pointer;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
   box-shadow: none;
   position: relative;
-}
-
-.profile-screen__my-data-item:hover {
-  background: rgba(79, 70, 229, 0.25);
-  border-color: rgba(79, 70, 229, 0.4);
-  box-shadow: 
-    0 0 0 1px rgba(79, 70, 229, 0.3),
-    0 4px 16px rgba(79, 70, 229, 0.4),
-    0 0 24px rgba(255, 255, 255, 0.3),
-    inset 0 1px 3px rgba(255, 255, 255, 0.3);
-  filter: brightness(1.05);
+  pointer-events: auto; /* Убеждаемся, что элемент может получать события */
 }
 
 .profile-screen__my-data-item:last-child {
   border-bottom: none;
 }
 
-.profile-screen__my-data-item-left {
+.profile-screen__my-data-header {
   display: flex;
   align-items: center;
-  gap: 0.625rem;
-  min-width: 160px;
-  flex-shrink: 0;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.profile-screen__my-data-content {
+  width: 100%;
+  position: relative;
+}
+
+.profile-screen__my-data-content > .profile-screen__my-data-location-wrapper {
+  display: block;
+  width: 100%;
+  min-height: 1.5rem;
+}
+
+.profile-screen__my-data-content > .profile-screen__my-data-location-button {
+  display: block;
+  width: 100%;
+  min-height: 1.5rem;
 }
 
 .profile-screen__my-data-icon {
-  color: #6366f1;
+  color: #1e293b;
   flex-shrink: 0;
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
+}
+
+.profile-screen__my-data-icon svg {
+  width: 22px;
+  height: 22px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+  stroke-width: 1.5;
 }
 
 .profile-screen__my-data-label {
-  color: #334155;
+  color: #1e293b;
   margin: 0;
-  font-size: 0.9375rem !important;
-  flex-shrink: 0;
+  font-size: 1rem !important;
   line-height: 1.4;
-  font-weight: 400 !important;
+  font-weight: 600 !important;
 }
 
 .profile-screen__my-data-value {
-  color: #6366f1;
+  color: #64748b;
   margin: 0;
-  text-decoration: underline;
-  text-decoration-color: rgba(99, 102, 241, 0.4);
-  text-underline-offset: 3px;
-  transition: all 0.2s;
+  text-decoration: none;
   word-break: break-word;
-  font-size: 0.9375rem !important;
+  font-size: 0.875rem !important;
   line-height: 1.4;
-  flex: 1;
   font-weight: 400 !important;
+  cursor: pointer;
+  user-select: none;
 }
 
 .profile-screen__my-data-value--location {
-  font-size: 0.8125rem !important;
+  font-size: 0.875rem !important;
   line-height: 1.4;
-  font-family: var(--font-family-mono);
-  letter-spacing: -0.01em;
-  color: #475569;
+  font-family: var(--font-family-primary);
+  letter-spacing: normal;
+  color: #64748b;
+  transition: color 0.2s ease;
+  pointer-events: none; /* Разрешаем клики проходить через Typography к обертке */
 }
 
-.profile-screen__my-data-item:hover .profile-screen__my-data-value {
-  color: #4f46e5;
-  text-decoration-color: rgba(79, 70, 229, 0.6);
+/* Обертка для кликабельного места рождения */
+.profile-screen__my-data-location-wrapper {
+  cursor: pointer;
+  user-select: none;
+  pointer-events: auto;
+  width: 100%;
+  display: block;
+  position: relative;
+  padding: 0.25rem 0;
+  -webkit-tap-highlight-color: rgba(212, 165, 116, 0.2);
+  touch-action: manipulation; /* Улучшает отзывчивость на мобильных */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
 }
 
-.profile-screen__my-data-item:hover .profile-screen__my-data-value--location {
-  color: #6366f1;
+/* Стили для кнопки места рождения */
+.profile-screen__my-data-location-button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  outline: none;
+}
+
+.profile-screen__my-data-location-button:focus {
+  outline: 2px solid rgba(212, 165, 116, 0.5);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+.profile-screen__my-data-location-wrapper:hover .profile-screen__my-data-value--location,
+.profile-screen__my-data-location-wrapper:active .profile-screen__my-data-value--location,
+.profile-screen__my-data-location-wrapper:focus .profile-screen__my-data-value--location {
+  color: #d4a574;
+}
+
+.profile-screen__my-data-location-wrapper:active {
+  opacity: 0.8;
+}
+
+.profile-screen__my-data-location-wrapper:focus {
+  outline: 2px solid rgba(212, 165, 116, 0.5);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+/* Для мобильных устройств - увеличиваем область нажатия */
+@media (max-width: 768px) {
+  .profile-screen__my-data-location-wrapper {
+    padding: 0.5rem 0;
+    min-height: 2.5rem;
+    display: flex;
+    align-items: center;
+  }
+}
+
+.profile-screen__my-data-input {
+  width: 100%;
+  padding: 0.375rem 0.5rem;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.9) 50%, rgba(255, 255, 255, 0.1) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 0.25rem;
+  color: #1e293b;
+  font-size: 0.875rem !important;
+  font-family: var(--font-family-primary);
+  line-height: 1.4;
+  font-weight: 400;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.profile-screen__my-data-input:focus {
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 
+    0 0 0 1px rgba(255, 255, 255, 0.4),
+    0 0 24px rgba(255, 255, 255, 0.3);
+  background: linear-gradient(to right, #ffffff 0%, #ffffff 70%, rgba(255, 255, 255, 0.1) 100%);
+}
+
+.profile-screen__my-data-input::placeholder {
+  color: #94a3b8;
 }
 
 .profile-screen__my-data-value-wrapper {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  width: 100%;
   cursor: pointer;
-  flex: 1;
+}
+
+/* Модальное окно редактирования местоположения */
+.profile-screen__location-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+}
+
+.profile-screen__my-data-item--actions {
+  border-bottom: none;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.profile-screen__location-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.profile-screen__my-data-input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.profile-screen__my-data-input[type="number"]::-webkit-outer-spin-button,
+.profile-screen__my-data-input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+.profile-screen__location-button {
+  padding: 0.75rem 1.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 0.5rem;
+  font-size: 0.9375rem;
+  font-family: var(--font-family-primary);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.profile-screen__location-button--cancel {
+  background: transparent;
+  color: #475569;
+}
+
+.profile-screen__location-button--cancel:hover {
+  background: rgba(148, 163, 184, 0.1);
+}
+
+.profile-screen__location-button--save {
+  background: #d4a574;
+  color: #ffffff;
+  border-color: #d4a574;
+}
+
+.profile-screen__location-button--save:hover {
+  background: #c9a082;
+  border-color: #c9a082;
 }
 
 /* Адаптивность для компактного отображения местоположения */
@@ -476,5 +660,243 @@
     max-width: 200px;
     text-align: center;
   }
+}
+
+/* Модальное окно добавления контекстной записи */
+.profile-screen__add-context-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+}
+
+.profile-screen__my-data-textarea {
+  width: 100%;
+  padding: 0.75rem;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.9) 50%, rgba(255, 255, 255, 0.1) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 0.25rem;
+  color: #1e293b;
+  font-size: 0.875rem !important;
+  font-family: var(--font-family-primary);
+  line-height: 1.5;
+  font-weight: 400;
+  outline: none;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 120px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.profile-screen__my-data-textarea:focus {
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 
+    0 0 0 1px rgba(255, 255, 255, 0.4),
+    0 0 24px rgba(255, 255, 255, 0.3);
+  background: linear-gradient(to right, #ffffff 0%, #ffffff 70%, rgba(255, 255, 255, 0.1) 100%);
+}
+
+.profile-screen__my-data-textarea::placeholder {
+  color: #94a3b8;
+}
+
+.profile-screen__location-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.profile-screen__location-button:disabled:hover {
+  background: #d4a574;
+  border-color: #d4a574;
+}
+
+/* Стили для полей date и time - используем текстовые поля */
+.profile-screen__my-data-input[type="date"],
+.profile-screen__my-data-input[type="time"],
+.profile-screen__my-data-input.date-input,
+.profile-screen__my-data-input.time-input {
+  width: 100%;
+  padding: 0.375rem 0.5rem;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.9) 50%, rgba(255, 255, 255, 0.1) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 0.25rem;
+  color: #1e293b;
+  font-size: 0.875rem !important;
+  font-family: var(--font-family-primary);
+  line-height: 1.4;
+  font-weight: 400;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  -webkit-appearance: none;
+  -moz-appearance: textfield;
+  appearance: none;
+}
+
+/* Скрываем нативные календарики и время пикеры */
+.profile-screen__my-data-input[type="date"]::-webkit-calendar-picker-indicator,
+.profile-screen__my-data-input[type="time"]::-webkit-calendar-picker-indicator,
+.profile-screen__my-data-input[type="date"]::-webkit-inner-spin-button,
+.profile-screen__my-data-input[type="time"]::-webkit-inner-spin-button {
+  display: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.profile-screen__my-data-input[type="date"]:focus,
+.profile-screen__my-data-input[type="time"]:focus,
+.profile-screen__my-data-input.date-input:focus,
+.profile-screen__my-data-input.time-input:focus {
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 
+    0 0 0 1px rgba(255, 255, 255, 0.4),
+    0 0 24px rgba(255, 255, 255, 0.3);
+  background: linear-gradient(to right, #ffffff 0%, #ffffff 70%, rgba(255, 255, 255, 0.1) 100%);
+}
+
+/* Для мобильных устройств - скрываем нативные пикеры полностью и применяем стили приложения */
+@media (max-width: 768px) {
+  .profile-screen__my-data-input[type="date"],
+  .profile-screen__my-data-input[type="time"],
+  .profile-screen__my-data-input.date-input,
+  .profile-screen__my-data-input.time-input {
+    -webkit-appearance: none;
+    -moz-appearance: textfield;
+    appearance: none;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.9) 50%, rgba(255, 255, 255, 0.1) 100%) !important;
+    border: 1px solid rgba(148, 163, 184, 0.3) !important;
+    color: #1e293b !important;
+  }
+  
+  .profile-screen__my-data-input[type="date"]::-webkit-calendar-picker-indicator,
+  .profile-screen__my-data-input[type="time"]::-webkit-calendar-picker-indicator,
+  .profile-screen__my-data-input[type="date"]::-webkit-inner-spin-button,
+  .profile-screen__my-data-input[type="time"]::-webkit-inner-spin-button {
+    display: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+  
+  /* Убираем зеленый цвет акцента на iOS */
+  .profile-screen__my-data-input[type="date"]:focus,
+  .profile-screen__my-data-input[type="time"]:focus {
+    border-color: rgba(255, 255, 255, 0.6) !important;
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+}
+
+/* Настройки */
+.profile-screen__settings-toggle-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 1rem;
+}
+
+.profile-screen__settings-toggle-wrapper .toggle {
+  width: auto;
+  flex-shrink: 0;
+}
+
+.profile-screen__settings-toggle-label {
+  margin: 0;
+  font-weight: 400 !important;
+  flex: 1;
+  color: #1e293b !important;
+}
+
+.profile-screen__astrology-school-item-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.profile-screen__astrology-school-category-label {
+  margin: 0;
+  font-weight: 500 !important;
+  font-size: 0.9375rem !important;
+  color: #1e293b !important;
+}
+
+.profile-screen__astrology-school-category-value {
+  margin: 0.25rem 0 0 0;
+  font-size: 0.8125rem !important;
+  color: #64748b !important;
+  line-height: 1.4;
+}
+
+.profile-screen__my-data-location-wrapper + .profile-screen__my-data-location-wrapper {
+  margin-top: 0.5rem;
+}
+
+.profile-screen__astrology-school-chevron {
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.profile-screen__export-button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.profile-screen__export-icon {
+  color: #3b82f6;
+  flex-shrink: 0;
+}
+
+.profile-screen__export-label {
+  margin: 0;
+  font-weight: 500 !important;
+  color: #1e293b !important;
+}
+
+.profile-screen__my-data-label--normal {
+  font-weight: 400 !important;
+  color: #1e293b !important;
+}
+
+.profile-screen__disclaimer-text {
+  font-size: 0.8125rem !important;
+  line-height: 1.5;
+  color: #64748b !important;
+  margin: 0;
+}
+
+.profile-screen__astrology-school-option-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.profile-screen__astrology-school-option-text {
+  margin: 0;
+  font-weight: 400 !important;
+  color: #64748b !important;
+}
+
+.profile-screen__astrology-school-option-text--selected {
+  font-weight: 500 !important;
+  color: #64748b !important;
+}
+
+.profile-screen__astrology-school-check {
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.profile-screen__my-data-item--clickable {
+  cursor: pointer;
+}
+
+.profile-screen__my-data-item--clickable:hover {
+  background: rgba(248, 250, 252, 0.5);
 }
 

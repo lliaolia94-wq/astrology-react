@@ -1,0 +1,211 @@
+.settings-screen {
+  padding: 0.5rem;
+  padding-bottom: 100px;
+  background: linear-gradient(180deg, #ffffff 0%, #cae5fd 50%, #3873ab 100%);
+  min-height: 100vh;
+}
+
+.settings-screen__header {
+  margin-bottom: 0.5rem;
+  padding: 0 0.75rem;
+}
+
+.settings-screen__title {
+  color: #334155;
+  margin: 0;
+  font-weight: 600;
+  font-size: 1.0625rem !important;
+}
+
+.settings-screen__section {
+  background: #ffffff;
+  border-radius: 0;
+  margin-bottom: 0.75rem;
+  border: none;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.settings-screen__section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: rgba(248, 250, 252, 0.5);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.settings-screen__section-icon {
+  color: #3b82f6;
+  flex-shrink: 0;
+}
+
+.settings-screen__section-title {
+  color: #334155;
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.875rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.settings-screen__section-content {
+  padding: 0.5rem 0.75rem;
+}
+
+.settings-screen__setting-item {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.settings-screen__setting-item:last-child {
+  border-bottom: none;
+}
+
+.settings-screen__setting-label {
+  color: #334155;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.settings-screen__astrology-schools {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.settings-screen__astrology-school-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.settings-screen__astrology-school-item:hover {
+  background: #f1f5f9;
+}
+
+.settings-screen__astrology-school-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.settings-screen__astrology-school-label {
+  color: #334155;
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+
+.settings-screen__astrology-school-value {
+  color: #64748b;
+  font-size: 0.8125rem;
+}
+
+.settings-screen__astrology-school-arrow {
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.settings-screen__astrology-school-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+
+.settings-screen__astrology-school-option {
+  width: 100%;
+  padding: 1rem;
+  background: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #334155;
+}
+
+.settings-screen__astrology-school-option:hover {
+  background: #f8fafc;
+  border-color: #3b82f6;
+}
+
+.settings-screen__astrology-school-option--selected {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  color: #1e40af;
+  font-weight: 500;
+}
+
+.settings-screen__export-button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem;
+  background: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.settings-screen__export-button:hover {
+  background: #f1f5f9;
+  border-color: #3b82f6;
+}
+
+.settings-screen__export-icon {
+  color: #3b82f6;
+  flex-shrink: 0;
+}
+
+.settings-screen__export-label {
+  color: #334155;
+  font-weight: 500;
+}
+
+.settings-screen__info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.settings-screen__info-item:last-child {
+  border-bottom: none;
+}
+
+.settings-screen__info-item--disclaimer {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding-top: 1rem;
+}
+
+.settings-screen__info-label {
+  color: #334155;
+  font-weight: 500;
+}
+
+.settings-screen__info-value {
+  color: #64748b;
+}
+
+.settings-screen__disclaimer {
+  color: #64748b;
+  line-height: 1.5;
+  font-size: 0.8125rem;
+  text-align: left;
+}
+

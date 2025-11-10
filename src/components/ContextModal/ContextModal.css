@@ -1,0 +1,136 @@
+.context-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  height: 100%;
+}
+
+.context-modal__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.context-modal__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.75rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  position: relative;
+}
+
+.context-modal__item:last-child {
+  border-bottom: none;
+}
+
+.context-modal__item:hover {
+  background: rgba(212, 165, 116, 0.15);
+  border-color: rgba(212, 165, 116, 0.4);
+}
+
+.context-modal__item-header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.context-modal__item-date {
+  color: #475569;
+  margin: 0;
+  font-size: 0.75rem !important;
+  line-height: 1.4;
+  font-weight: 400 !important;
+}
+
+.context-modal__item-text {
+  color: #1e293b;
+  margin: 0;
+  font-size: 0.9375rem !important;
+  line-height: 1.4;
+  font-weight: 400 !important;
+  word-break: break-word;
+}
+
+.context-modal__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  height: 100%;
+}
+
+.context-modal__empty-text {
+  color: #94a3b8;
+  text-align: center;
+  font-size: 0.9375rem !important;
+}
+
+.context-modal__item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.context-modal__item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.context-modal__tag {
+  display: inline-block;
+  padding: 0.125rem 0.375rem;
+  background: rgba(212, 165, 116, 0.15);
+  border: 1px solid rgba(212, 165, 116, 0.3);
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  color: #475569;
+  font-weight: 500;
+}
+
+.context-modal__tag-more {
+  display: inline-block;
+  padding: 0.125rem 0.375rem;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.context-modal__item {
+  transition: transform 0.3s ease;
+}
+
+.context-modal__item--swiped {
+  transform: translateX(-60px);
+}
+
+.context-modal__delete {
+  position: absolute;
+  right: -50px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: #ef4444;
+  border-radius: 50%;
+  color: white;
+  z-index: 1;
+}
+

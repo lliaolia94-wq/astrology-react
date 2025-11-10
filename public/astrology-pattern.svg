@@ -1,0 +1,99 @@
+<svg width="300" height="300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="astrology-pattern" x="0" y="0" width="300" height="300" patternUnits="userSpaceOnUse">
+      <g opacity="0.18" font-family="Arial, 'Arial Unicode MS', 'Lucida Sans Unicode', sans-serif">
+        <!-- Знаки зодиака -->
+        <text x="15" y="25" font-size="20" fill="#d4a574" transform="rotate(-12 15 25)">♈</text>
+        <text x="65" y="40" font-size="24" fill="#c9a082" transform="rotate(28 65 40)">♉</text>
+        <text x="120" y="20" font-size="18" fill="#b8956a" transform="rotate(-35 120 20)">♊</text>
+        <text x="180" y="35" font-size="22" fill="#d4a574" transform="rotate(42 180 35)">♋</text>
+        <text x="240" y="30" font-size="20" fill="#c9a082" transform="rotate(-18 240 30)">♌</text>
+        <text x="285" y="45" font-size="26" fill="#b8956a" transform="rotate(38 285 45)">♍</text>
+        <text x="35" y="80" font-size="21" fill="#d4a574" transform="rotate(52 35 80)">♎</text>
+        <text x="95" y="95" font-size="19" fill="#c9a082" transform="rotate(-48 95 95)">♏</text>
+        <text x="155" y="85" font-size="23" fill="#b8956a" transform="rotate(16 155 85)">♐</text>
+        <text x="215" y="100" font-size="20" fill="#d4a574" transform="rotate(-58 215 100)">♑</text>
+        <text x="270" y="88" font-size="22" fill="#c9a082" transform="rotate(32 270 88)">♒</text>
+        <text x="5" y="115" font-size="18" fill="#b8956a" transform="rotate(-28 5 115)">♓</text>
+        
+        <!-- Солнце и Луна -->
+        <text x="45" y="150" font-size="26" fill="#d4a574" transform="rotate(22 45 150)">☉</text>
+        <text x="105" y="165" font-size="24" fill="#c9a082" transform="rotate(-38 105 165)">☽</text>
+        <text x="165" y="155" font-size="22" fill="#b8956a" transform="rotate(47 165 155)">☾</text>
+        <text x="225" y="170" font-size="20" fill="#d4a574" transform="rotate(-16 225 170)">☉</text>
+        <text x="285" y="160" font-size="25" fill="#c9a082" transform="rotate(51 285 160)">☽</text>
+        
+        <!-- Планеты -->
+        <text x="25" y="200" font-size="21" fill="#b8956a" transform="rotate(-25 25 200)">♀</text>
+        <text x="85" y="215" font-size="23" fill="#d4a574" transform="rotate(53 85 215)">♂</text>
+        <text x="145" y="205" font-size="19" fill="#c9a082" transform="rotate(-42 145 205)">☿</text>
+        <text x="205" y="220" font-size="24" fill="#b8956a" transform="rotate(18 205 220)">♃</text>
+        <text x="265" y="210" font-size="22" fill="#d4a574" transform="rotate(-55 265 210)">♄</text>
+        <text x="15" y="245" font-size="20" fill="#c9a082" transform="rotate(61 15 245)">♅</text>
+        <text x="75" y="260" font-size="26" fill="#b8956a" transform="rotate(-19 75 260)">♆</text>
+        <text x="135" y="250" font-size="21" fill="#d4a574" transform="rotate(44 135 250)">♇</text>
+        <text x="195" y="265" font-size="23" fill="#c9a082" transform="rotate(-63 195 265)">♀</text>
+        <text x="255" y="255" font-size="19" fill="#b8956a" transform="rotate(27 255 255)">♂</text>
+        <text x="275" y="280" font-size="25" fill="#d4a574" transform="rotate(-36 275 280)">☿</text>
+        
+        <!-- Трины и секстили -->
+        <text x="55" y="50" font-size="17" fill="#c9a082" transform="rotate(65 55 50)">△</text>
+        <text x="135" y="60" font-size="19" fill="#b8956a" transform="rotate(-11 135 60)">⚹</text>
+        <text x="205" y="55" font-size="21" fill="#d4a574" transform="rotate(73 205 55)">△</text>
+        <text x="275" y="70" font-size="18" fill="#c9a082" transform="rotate(-52 275 70)">⚹</text>
+        
+        <text x="35" y="130" font-size="20" fill="#b8956a" transform="rotate(81 35 130)">△</text>
+        <text x="115" y="140" font-size="22" fill="#d4a574" transform="rotate(-7 115 140)">⚹</text>
+        <text x="185" y="135" font-size="18" fill="#c9a082" transform="rotate(89 185 135)">△</text>
+        <text x="255" y="150" font-size="24" fill="#b8956a" transform="rotate(-41 255 150)">⚹</text>
+        
+        <text x="15" y="180" font-size="19" fill="#d4a574" transform="rotate(97 15 180)">△</text>
+        <text x="95" y="190" font-size="21" fill="#c9a082" transform="rotate(-3 95 190)">⚹</text>
+        <text x="175" y="185" font-size="17" fill="#b8956a" transform="rotate(105 175 185)">△</text>
+        <text x="245" y="200" font-size="23" fill="#d4a574" transform="rotate(-49 245 200)">⚹</text>
+        
+        <text x="55" y="230" font-size="20" fill="#c9a082" transform="rotate(113 55 230)">△</text>
+        <text x="125" y="240" font-size="18" fill="#b8956a" transform="rotate(1 125 240)">⚹</text>
+        <text x="195" y="235" font-size="22" fill="#d4a574" transform="rotate(121 195 235)">△</text>
+        <text x="265" y="250" font-size="19" fill="#c9a082" transform="rotate(-57 265 250)">⚹</text>
+        
+        <!-- Дополнительные знаки зодиака (второй ряд) -->
+        <text x="50" y="110" font-size="16" fill="#b8956a" transform="rotate(67 50 110)">♈</text>
+        <text x="110" y="125" font-size="17" fill="#d4a574" transform="rotate(-14 110 125)">♉</text>
+        <text x="170" y="120" font-size="15" fill="#c9a082" transform="rotate(75 170 120)">♊</text>
+        <text x="230" y="135" font-size="19" fill="#b8956a" transform="rotate(-46 230 135)">♋</text>
+        <text x="290" y="128" font-size="16" fill="#d4a574" transform="rotate(83 290 128)">♌</text>
+        
+        <!-- Дополнительные планеты и светила -->
+        <text x="60" y="175" font-size="18" fill="#c9a082" transform="rotate(91 60 175)">☉</text>
+        <text x="130" y="180" font-size="16" fill="#b8956a" transform="rotate(-22 130 180)">☽</text>
+        <text x="200" y="190" font-size="20" fill="#d4a574" transform="rotate(99 200 190)">☾</text>
+        <text x="260" y="185" font-size="17" fill="#c9a082" transform="rotate(-38 260 185)">☉</text>
+        
+        <text x="40" y="225" font-size="19" fill="#b8956a" transform="rotate(107 40 225)">♃</text>
+        <text x="100" y="230" font-size="15" fill="#d4a574" transform="rotate(-30 100 230)">♄</text>
+        <text x="160" y="240" font-size="21" fill="#c9a082" transform="rotate(115 160 240)">♅</text>
+        <text x="220" y="235" font-size="18" fill="#b8956a" transform="rotate(-54 220 235)">♆</text>
+        <text x="280" y="245" font-size="16" fill="#d4a574" transform="rotate(123 280 245)">♇</text>
+        
+        <!-- Еще больше символов для плотности -->
+        <text x="70" y="70" font-size="14" fill="#c9a082" transform="rotate(131 70 70)">♎</text>
+        <text x="140" y="75" font-size="16" fill="#b8956a" transform="rotate(-26 140 75)">♏</text>
+        <text x="210" y="85" font-size="15" fill="#d4a574" transform="rotate(139 210 85)">♐</text>
+        <text x="270" y="80" font-size="17" fill="#c9a082" transform="rotate(-50 270 80)">♑</text>
+        
+        <text x="80" y="155" font-size="18" fill="#b8956a" transform="rotate(147 80 155)">♀</text>
+        <text x="150" y="170" font-size="14" fill="#d4a574" transform="rotate(-34 150 170)">♂</text>
+        <text x="220" y="160" font-size="16" fill="#c9a082" transform="rotate(155 220 160)">☿</text>
+        <text x="290" y="175" font-size="15" fill="#b8956a" transform="rotate(-58 290 175)">♃</text>
+        
+        <text x="10" y="270" font-size="17" fill="#d4a574" transform="rotate(163 10 270)">△</text>
+        <text x="90" y="275" font-size="19" fill="#c9a082" transform="rotate(5 90 275)">⚹</text>
+        <text x="170" y="285" font-size="14" fill="#b8956a" transform="rotate(171 170 285)">△</text>
+        <text x="250" y="280" font-size="16" fill="#d4a574" transform="rotate(-42 250 280)">⚹</text>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#astrology-pattern)"/>
+</svg>
+

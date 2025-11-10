@@ -12,8 +12,7 @@ import {
   Hand
 } from 'lucide-react';
 import { Typography } from '../../design-system/components';
-import { ChatMessage, EnergyDayBlock, Chip } from '../../components';
-import { EnergyTheme } from '../../components/EnergyDayBlock';
+import { ChatMessage, Chip } from '../../components';
 import './ChatScreen.css';
 
 export const ChatScreen: React.FC = () => {
@@ -27,11 +26,6 @@ export const ChatScreen: React.FC = () => {
   const [inputValue, setInputValue] = useState('');
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const energyThemes: EnergyTheme[] = [
-    { name: 'Коммуникация', level: 75, color: '#3B82F6' },
-    { name: 'Карьера', level: 60, color: '#10B981' },
-    { name: 'Отношения', level: 85, color: '#EF4444' },
-  ];
 
   const quickTemplates = [
     { id: 'day', label: 'Мой день', icon: <Calendar size={18} /> },
@@ -84,10 +78,6 @@ export const ChatScreen: React.FC = () => {
     setInputValue(templateMessages[templateId] || '');
   };
 
-  const handleEnergyDayTap = () => {
-    // Переход к календарю
-    console.log('Navigate to calendar');
-  };
 
   return (
     <div className="chat-screen">
@@ -107,9 +97,6 @@ export const ChatScreen: React.FC = () => {
           </button>
         </div>
       </header>
-
-      {/* Блок энергии дня */}
-      <EnergyDayBlock themes={energyThemes} onTap={handleEnergyDayTap} />
 
       {/* Горизонтальная лента быстрых шаблонов */}
       <div className="chat-screen__templates">
@@ -134,6 +121,9 @@ export const ChatScreen: React.FC = () => {
             message={message.text}
             isUser={message.isUser}
             timestamp={message.timestamp}
+            onDelete={message.isUser ? () => {
+              setMessages((prev) => prev.filter((_, i) => i !== index));
+            } : undefined}
           />
         ))}
         <div ref={messagesEndRef} />

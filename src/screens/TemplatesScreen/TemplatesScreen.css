@@ -1,7 +1,7 @@
 .templates-screen {
   padding: 0.5rem;
   padding-bottom: 100px;
-  background: linear-gradient(180deg, #b4c4d8 0%, #6c83a9 50%, #3e4e64 100%);
+  background: linear-gradient(180deg,#ffffff 0%, #cae5fd 50%, #3873ab 100%);
   min-height: 100vh;
 }
 
@@ -37,8 +37,8 @@
 }
 
 .templates-screen__search-input:focus {
-  border-color: #6366f1;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  border-color: #d4a574;
+  box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.1);
 }
 
 .templates-screen__search-input::placeholder {
@@ -97,7 +97,7 @@
 }
 
 .templates-screen__template:hover {
-  background: rgba(123, 104, 238, 0.15);
+  background: rgba(212, 165, 116, 0.15);
   box-shadow: none;
   transform: none;
   border-color: rgba(148, 163, 184, 0.3);
@@ -112,7 +112,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #6366f1;
+  color: #d4a574;
 }
 
 .templates-screen__template-icon svg {
@@ -144,7 +144,7 @@
 }
 
 .templates-screen__template-category {
-  color: #6366f1;
+  color: #d4a574;
   margin: 0;
   font-weight: 400 !important;
   font-size: 0.8125rem !important; /* 13px как в Telegram */

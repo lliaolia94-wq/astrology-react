@@ -8,6 +8,7 @@ import './ProfileScreen.css';
 
 const defaultProfile: UserProfile = {
   username: 'Пользователь',
+  dateOfBirth: '',
   placeOfBirth: {
     city: 'Москва',
     country: 'Россия',
@@ -34,6 +35,8 @@ export const ProfileScreen: React.FC = () => {
   const [isMyDataModalOpen, setIsMyDataModalOpen] = useState<boolean>(false);
   const [isContextModalOpen, setIsContextModalOpen] = useState<boolean>(false);
   const [isAddContextModalOpen, setIsAddContextModalOpen] = useState<boolean>(false);
+  const [isEditContextModalOpen, setIsEditContextModalOpen] = useState<boolean>(false);
+  const [editingContextEntry, setEditingContextEntry] = useState<ContextEntry | null>(null);
   const [isLocationModalOpen, setIsLocationModalOpen] = useState<boolean>(false);
   const [isContactsModalOpen, setIsContactsModalOpen] = useState<boolean>(false);
   const [isAddContactModalOpen, setIsAddContactModalOpen] = useState<boolean>(false);
@@ -170,6 +173,78 @@ export const ProfileScreen: React.FC = () => {
   const [newContextTags, setNewContextTags] = useState<string[]>([]);
   const [newContextEmotionalBackground, setNewContextEmotionalBackground] = useState<string[]>([]);
 
+  // Функция для открытия записи на редактирование
+  const handleEditContext = (entry: ContextEntry) => {
+    setEditingContextEntry(entry);
+    setNewContextDate(entry.date);
+    setNewContextTime(entry.time);
+    setNewContextText(entry.text);
+    setNewContextInfluences(entry.influences);
+    setNewContextTags(entry.tags);
+    setNewContextEmotionalBackground(entry.emotionalBackground);
+    setIsContextModalOpen(false);
+    setIsEditContextModalOpen(true);
+  };
+
+  // Функция для обновления записи
+  const handleUpdateContext = () => {
+    if (!editingContextEntry || !newContextText.trim()) {
+      return;
+    }
+
+    // Создаем ISO строку из даты и времени для сортировки
+    const dateTimeString = `${newContextDate}T${newContextTime}:00`;
+    const dateObj = new Date(dateTimeString);
+    // Проверяем, что дата валидна
+    const createdAt = isNaN(dateObj.getTime()) 
+      ? editingContextEntry.createdAt
+      : dateObj.toISOString();
+
+    const updatedEntry: ContextEntry = {
+      ...editingContextEntry,
+      date: newContextDate,
+      time: newContextTime,
+      text: newContextText.trim(),
+      influences: newContextInfluences,
+      tags: newContextTags,
+      emotionalBackground: newContextEmotionalBackground,
+      createdAt: createdAt,
+    };
+
+    setContextEntries((prev) => 
+      prev.map((entry) => entry.id === editingContextEntry.id ? updatedEntry : entry)
+    );
+    
+    // Сбрасываем форму
+    const now = new Date();
+    setNewContextDate(now.toISOString().split('T')[0]);
+    setNewContextTime(now.toTimeString().slice(0, 5));
+    setNewContextText('');
+    setNewContextInfluences([]);
+    setNewContextTags([]);
+    setNewContextEmotionalBackground([]);
+    setEditingContextEntry(null);
+    
+    setIsEditContextModalOpen(false);
+    setIsContextModalOpen(true);
+  };
+
+  // Функция для отмены редактирования
+  const handleCancelEditContext = () => {
+    // Сбрасываем форму
+    const now = new Date();
+    setNewContextDate(now.toISOString().split('T')[0]);
+    setNewContextTime(now.toTimeString().slice(0, 5));
+    setNewContextText('');
+    setNewContextInfluences([]);
+    setNewContextTags([]);
+    setNewContextEmotionalBackground([]);
+    setEditingContextEntry(null);
+    
+    setIsEditContextModalOpen(false);
+    setIsContextModalOpen(true);
+  };
+
   // Состояние формы добавления контакта
   const [newContactName, setNewContactName] = useState<string>('');
   const [newContactRelationshipType, setNewContactRelationshipType] = useState<string>('');
@@ -208,39 +283,55 @@ export const ProfileScreen: React.FC = () => {
     return `${location.city}, ${location.country} (${location.longitude.toFixed(4)}, ${location.latitude.toFixed(4)})`;
   };
 
-  // Форматирование даты для отображения
+  // Конвертация из YYYY-MM-DD (хранится) в DD-MM-YYYY (отображается)
+  const convertDateToDisplay = (value: string): string => {
+    if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+      return '';
+    }
+    const [year, month, day] = value.split('-');
+    return `${day}-${month}-${year}`;
+  };
+
+  // Конвертация из DD-MM-YYYY (ввод) в YYYY-MM-DD (хранение)
+  const convertDateToStorage = (value: string): string => {
+    if (!value || !/^\d{2}-\d{2}-\d{4}$/.test(value)) {
+      return '';
+    }
+    const [day, month, year] = value.split('-');
+    return `${year}-${month}-${day}`;
+  };
+
+  // Форматирование даты для отображения и ввода (DD-MM-YYYY)
   const formatDateInput = (value: string): string => {
-    // Если значение уже в формате YYYY-MM-DD, проверяем его валидность
-    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    // Если значение уже в формате DD-MM-YYYY, возвращаем как есть
+    if (/^\d{2}-\d{2}-\d{4}$/.test(value)) {
       return value;
     }
     
-    // Удаляем все нецифровые символы кроме дефисов
-    let cleaned = value.replace(/[^\d-]/g, '');
-    
-    // Если есть дефисы, пытаемся сохранить структуру
-    if (cleaned.includes('-')) {
-      const parts = cleaned.split('-').filter(p => p);
-      if (parts.length === 3) {
-        return `${parts[0].slice(0, 4)}-${parts[1].slice(0, 2)}-${parts[2].slice(0, 2)}`;
-      }
+    // Если значение в формате YYYY-MM-DD (из хранилища), конвертируем в DD-MM-YYYY
+    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+      return convertDateToDisplay(value);
     }
     
-    // Форматируем как YYYY-MM-DD
-    if (cleaned.length > 4 && !cleaned.includes('-')) {
-      cleaned = cleaned.slice(0, 4) + '-' + cleaned.slice(4);
-    }
-    if (cleaned.length > 7 && cleaned.split('-').length === 2) {
-      const parts = cleaned.split('-');
-      cleaned = parts[0] + '-' + parts[1].slice(0, 2) + '-' + parts[1].slice(2, 4);
+    // Удаляем все нецифровые символы
+    let cleaned = value.replace(/\D/g, '');
+    
+    // Ограничиваем длину до 8 цифр (DDMMYYYY)
+    if (cleaned.length > 8) {
+      cleaned = cleaned.slice(0, 8);
     }
     
-    // Ограничиваем длину до 10 символов (YYYY-MM-DD)
-    if (cleaned.length > 10) {
-      cleaned = cleaned.slice(0, 10);
+    // Автоматически добавляем дефисы в нужных местах (DD-MM-YYYY)
+    if (cleaned.length <= 2) {
+      // Только день (DD)
+      return cleaned;
+    } else if (cleaned.length <= 4) {
+      // День и месяц (DD-MM)
+      return `${cleaned.slice(0, 2)}-${cleaned.slice(2)}`;
+    } else {
+      // День, месяц и год (DD-MM-YYYY)
+      return `${cleaned.slice(0, 2)}-${cleaned.slice(2, 4)}-${cleaned.slice(4, 8)}`;
     }
-    
-    return cleaned;
   };
 
   // Форматирование времени для отображения
@@ -300,7 +391,12 @@ export const ProfileScreen: React.FC = () => {
       setIsLocationModalOpen(true);
     } else {
       setEditingField(field);
-      setEditValue(currentValue);
+      // Для даты рождения конвертируем из формата хранения в формат отображения
+      if (field === 'dateOfBirth' && currentValue && /^\d{4}-\d{2}-\d{2}$/.test(currentValue)) {
+        setEditValue(convertDateToDisplay(currentValue));
+      } else {
+        setEditValue(currentValue);
+      }
     }
   };
 
@@ -320,6 +416,17 @@ export const ProfileScreen: React.FC = () => {
         return;
       }
       updatedProfile.username = editValue.trim();
+    } else if (editingField === 'dateOfBirth') {
+      // Конвертируем из DD-MM-YYYY (ввод) в YYYY-MM-DD (хранение)
+      const trimmedValue = editValue.trim();
+      // Проверяем, что дата в полном формате DD-MM-YYYY
+      if (trimmedValue && /^\d{2}-\d{2}-\d{4}$/.test(trimmedValue)) {
+        const storageFormat = convertDateToStorage(trimmedValue);
+        updatedProfile.dateOfBirth = storageFormat || undefined;
+      } else {
+        // Если дата неполная или пустая, очищаем поле
+        updatedProfile.dateOfBirth = undefined;
+      }
     } else if (editingField === 'timeOfBirth') {
       if (!editValue.trim()) {
         handleCancelEdit();
@@ -373,6 +480,7 @@ export const ProfileScreen: React.FC = () => {
   const getEditPlaceholder = (field: string): string => {
     const placeholders: Record<string, string> = {
       username: 'Введите имя пользователя',
+      dateOfBirth: 'День - Месяц - Год',
       placeOfBirth: 'Город, Страна (Долгота, Широта)',
       timeOfBirth: 'HH:MM',
       currentLocation: 'Город, Страна (Долгота, Широта)',
@@ -775,6 +883,47 @@ export const ProfileScreen: React.FC = () => {
 
           <div className="profile-screen__my-data-item">
             <div className="profile-screen__my-data-header">
+              <Calendar size={22} className="profile-screen__my-data-icon" />
+              <Typography variant="body" className="profile-screen__my-data-label" as="div">
+                Дата рождения
+              </Typography>
+            </div>
+            <div className="profile-screen__my-data-content">
+              {editingField === 'dateOfBirth' ? (
+                <input
+                  type="text"
+                  className="profile-screen__my-data-input date-input"
+                  value={editValue}
+                  onChange={(e) => {
+                    const formatted = formatDateInput(e.target.value);
+                    setEditValue(formatted);
+                  }}
+                  onBlur={handleSaveField}
+                  onKeyDown={handleKeyDown}
+                  placeholder={getEditPlaceholder('dateOfBirth')}
+                  inputMode="numeric"
+                  maxLength={10}
+                  autoFocus
+                />
+              ) : (
+                <div 
+                  className="profile-screen__my-data-value-wrapper"
+                  onClick={(e) => handleFieldClick('dateOfBirth', profile.dateOfBirth || '', e)}
+                >
+                  <Typography 
+                    variant="body" 
+                    className="profile-screen__my-data-value" 
+                    as="div"
+                  >
+                    {profile.dateOfBirth ? convertDateToDisplay(profile.dateOfBirth) : 'Нажмите для ввода даты'}
+                  </Typography>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="profile-screen__my-data-item">
+            <div className="profile-screen__my-data-header">
               <Clock size={22} className="profile-screen__my-data-icon" />
               <Typography variant="body" className="profile-screen__my-data-label" as="div">
                 Время рождения
@@ -887,7 +1036,135 @@ export const ProfileScreen: React.FC = () => {
           onDelete={(id) => {
             setContextEntries((prev) => prev.filter((entry) => entry.id !== id));
           }}
+          onEdit={handleEditContext}
         />
+      </Modal>
+
+      {/* Модальное окно редактирования контекстной записи */}
+      <Modal
+        isOpen={isEditContextModalOpen}
+        onClose={handleCancelEditContext}
+        title="Редактировать контекстную запись"
+        fullScreen
+      >
+        <div className="profile-screen__add-context-modal">
+          {/* Дата */}
+          <div className="profile-screen__my-data-item">
+            <div className="profile-screen__my-data-header">
+              <Calendar size={22} className="profile-screen__my-data-icon" />
+              <Typography variant="body" className="profile-screen__my-data-label" as="div">
+                Дата
+              </Typography>
+            </div>
+            <div className="profile-screen__my-data-content">
+              <input
+                type="text"
+                className="profile-screen__my-data-input date-input"
+                value={newContextDate}
+                onChange={(e) => handleDateChange(e.target.value, setNewContextDate)}
+                placeholder="ДД-ММ-ГГГГ"
+                inputMode="numeric"
+                maxLength={10}
+              />
+            </div>
+          </div>
+
+          {/* Время */}
+          <div className="profile-screen__my-data-item">
+            <div className="profile-screen__my-data-header">
+              <Clock size={22} className="profile-screen__my-data-icon" />
+              <Typography variant="body" className="profile-screen__my-data-label" as="div">
+                Время
+              </Typography>
+            </div>
+            <div className="profile-screen__my-data-content">
+              <input
+                type="text"
+                className="profile-screen__my-data-input time-input"
+                value={newContextTime}
+                onChange={(e) => handleTimeChange(e.target.value, setNewContextTime)}
+                placeholder="HH:MM"
+                inputMode="numeric"
+                maxLength={5}
+              />
+            </div>
+          </div>
+
+          {/* Текст записи */}
+          <div className="profile-screen__my-data-item">
+            <div className="profile-screen__my-data-header">
+              <Typography variant="body" className="profile-screen__my-data-label" as="div">
+                Текст записи
+              </Typography>
+            </div>
+            <div className="profile-screen__my-data-content">
+              <textarea
+                className="profile-screen__my-data-textarea"
+                value={newContextText}
+                onChange={(e) => setNewContextText(e.target.value)}
+                placeholder="Введите текст контекстной записи..."
+                rows={6}
+              />
+            </div>
+          </div>
+
+          {/* Влияние */}
+          <div className="profile-screen__my-data-item">
+            <div className="profile-screen__my-data-content">
+              <MultiSelect
+                options={influenceOptions}
+                selectedValues={newContextInfluences}
+                onChange={setNewContextInfluences}
+                placeholder="Выберите влияния..."
+                label="Влияние"
+              />
+            </div>
+          </div>
+
+          {/* Теги */}
+          <div className="profile-screen__my-data-item">
+            <div className="profile-screen__my-data-content">
+              <TagsInput
+                tags={newContextTags}
+                onChange={setNewContextTags}
+                placeholder="Введите тег и нажмите Enter..."
+                label="Тэги"
+              />
+            </div>
+          </div>
+
+          {/* Эмоциональный фон */}
+          <div className="profile-screen__my-data-item">
+            <div className="profile-screen__my-data-content">
+              <MultiSelect
+                options={emotionalBackgroundOptions}
+                selectedValues={newContextEmotionalBackground}
+                onChange={setNewContextEmotionalBackground}
+                placeholder="Выберите эмоциональный фон..."
+                label="Эмоциональный фон"
+              />
+            </div>
+          </div>
+
+          {/* Кнопки действий */}
+          <div className="profile-screen__my-data-item profile-screen__my-data-item--actions">
+            <div className="profile-screen__location-actions">
+              <button
+                className="profile-screen__location-button profile-screen__location-button--cancel"
+                onClick={handleCancelEditContext}
+              >
+                Отмена
+              </button>
+              <button
+                className="profile-screen__location-button profile-screen__location-button--save"
+                onClick={handleUpdateContext}
+                disabled={!newContextText.trim()}
+              >
+                Сохранить
+              </button>
+            </div>
+          </div>
+        </div>
       </Modal>
 
       {/* Модальное окно добавления контекстной записи */}
@@ -912,7 +1189,7 @@ export const ProfileScreen: React.FC = () => {
                 className="profile-screen__my-data-input date-input"
                 value={newContextDate}
                 onChange={(e) => handleDateChange(e.target.value, setNewContextDate)}
-                placeholder="YYYY-MM-DD"
+                placeholder="ДД-ММ-ГГГГ"
                 inputMode="numeric"
                 maxLength={10}
               />
@@ -1195,7 +1472,7 @@ export const ProfileScreen: React.FC = () => {
                 className="profile-screen__my-data-input date-input"
                 value={newContactDateOfBirth}
                 onChange={(e) => handleDateChange(e.target.value, setNewContactDateOfBirth)}
-                placeholder="YYYY-MM-DD"
+                placeholder="ДД-ММ-ГГГГ"
                 inputMode="numeric"
                 maxLength={10}
               />

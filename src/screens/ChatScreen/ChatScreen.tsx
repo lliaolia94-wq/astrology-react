@@ -1,17 +1,13 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { 
-  Bell, 
-  Search, 
   Plus, 
   Send, 
   Calendar, 
   Briefcase, 
   Heart, 
   HeartPulse, 
-  Sparkles,
-  Hand
+  Sparkles
 } from 'lucide-react';
-import { Typography } from '../../design-system/components';
 import { ChatMessage, Chip } from '../../components';
 import './ChatScreen.css';
 
@@ -24,7 +20,10 @@ export const ChatScreen: React.FC = () => {
     },
   ]);
   const [inputValue, setInputValue] = useState('');
+  const [isInputFocused, setIsInputFocused] = useState(false);
+  const [isTemplatesExpanded, setIsTemplatesExpanded] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
 
   const quickTemplates = [
@@ -43,6 +42,16 @@ export const ChatScreen: React.FC = () => {
     scrollToBottom();
   }, [messages]);
 
+  // Автоматическое изменение размера textarea
+  useEffect(() => {
+    if (textareaRef.current) {
+      textareaRef.current.style.height = 'auto';
+      const scrollHeight = textareaRef.current.scrollHeight;
+      const maxHeight = window.innerHeight * 0.5; // Максимум половина экрана
+      textareaRef.current.style.height = `${Math.min(scrollHeight, maxHeight)}px`;
+    }
+  }, [inputValue]);
+
   const handleSendMessage = () => {
     if (!inputValue.trim()) return;
 
@@ -54,6 +63,11 @@ export const ChatScreen: React.FC = () => {
 
     setMessages((prev) => [...prev, newMessage]);
     setInputValue('');
+    
+    // Сброс высоты textarea
+    if (textareaRef.current) {
+      textareaRef.current.style.height = 'auto';
+    }
 
     // Имитация ответа ИИ
     setTimeout(() => {
@@ -78,41 +92,45 @@ export const ChatScreen: React.FC = () => {
     setInputValue(templateMessages[templateId] || '');
   };
 
+  // Предотвращаем распространение свайпа от области шаблонов
+  const templatesRef = useRef<HTMLDivElement>(null);
+  const touchStartX = useRef<number>(0);
+  const touchStartY = useRef<number>(0);
+
+  const handleTemplatesTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+  };
+
+  const handleTemplatesTouchMove = (e: React.TouchEvent) => {
+    if (!templatesRef.current) return;
+    
+    const touchCurrentX = e.touches[0].clientX;
+    const touchCurrentY = e.touches[0].clientY;
+    const deltaX = Math.abs(touchCurrentX - touchStartX.current);
+    const deltaY = Math.abs(touchCurrentY - touchStartY.current);
+
+    // Если это горизонтальный свайп, предотвращаем распространение
+    if (deltaX > deltaY && deltaX > 5) {
+      e.stopPropagation();
+    }
+  };
+
+  const handleTemplatesTouchEnd = (e: React.TouchEvent) => {
+    const touchEndX = e.changedTouches[0].clientX;
+    const touchEndY = e.changedTouches[0].clientY;
+    const deltaX = Math.abs(touchEndX - touchStartX.current);
+    const deltaY = Math.abs(touchEndY - touchStartY.current);
+
+    // Если это горизонтальный свайп, предотвращаем распространение
+    if (deltaX > deltaY && deltaX > 5) {
+      e.stopPropagation();
+    }
+  };
+
 
   return (
-    <div className="chat-screen">
-      {/* Верхний бар */}
-      <header className="chat-screen__header">
-        <div className="chat-screen__header-content">
-          <div>
-            <Typography variant="body" className="chat-screen__greeting" as="div">
-              Привет, Пользователь! <Hand size={20} className="chat-screen__greeting-icon" />
-            </Typography>
-            <Typography variant="caption" className="chat-screen__status" as="div">
-              Благоприятный день для коммуникации
-            </Typography>
-          </div>
-          <button className="chat-screen__notifications" aria-label="Уведомления">
-            <Bell size={20} />
-          </button>
-        </div>
-      </header>
-
-      {/* Горизонтальная лента быстрых шаблонов */}
-      <div className="chat-screen__templates">
-        <div className="chat-screen__templates-scroll">
-          {quickTemplates.map((template) => (
-            <Chip
-              key={template.id}
-              label={template.label}
-              icon={template.icon}
-              onClick={() => handleTemplateClick(template.id)}
-              variant="outlined"
-            />
-          ))}
-        </div>
-      </div>
-
+    <div className={`chat-screen ${isTemplatesExpanded ? 'chat-screen--templates-expanded' : ''}`}>
       {/* Пространство чата */}
       <div className="chat-screen__messages">
         {messages.map((message, index) => (
@@ -130,25 +148,32 @@ export const ChatScreen: React.FC = () => {
       </div>
 
       {/* Умное поле ввода */}
-      <div className="chat-screen__input-container">
-        <button className="chat-screen__input-button" aria-label="Поиск">
-          <Search size={20} />
-        </button>
-        <input
-          type="text"
+      <div className={`chat-screen__input-container ${isInputFocused || inputValue ? 'chat-screen__input-container--expanded' : ''}`}>
+        <textarea
+          ref={textareaRef}
           className="chat-screen__input"
           placeholder="Задайте вопрос астрологу..."
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
-          onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
+          onFocus={() => setIsInputFocused(true)}
+          onBlur={() => setIsInputFocused(false)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              handleSendMessage();
+            }
+          }}
+          rows={1}
         />
-        <button
-          className="chat-screen__input-button"
-          aria-label="Дополнительные функции"
-          onClick={() => console.log('Additional menu')}
-        >
-          <Plus size={20} />
-        </button>
+        {(!isInputFocused && !inputValue) && (
+          <button
+            className="chat-screen__input-button"
+            aria-label="Дополнительные функции"
+            onClick={() => setIsTemplatesExpanded(!isTemplatesExpanded)}
+          >
+            <Plus size={20} />
+          </button>
+        )}
         <button
           className="chat-screen__send-button"
           onClick={handleSendMessage}
@@ -157,6 +182,27 @@ export const ChatScreen: React.FC = () => {
         >
           <Send size={20} />
         </button>
+      </div>
+
+      {/* Горизонтальная лента быстрых шаблонов */}
+      <div 
+        className={`chat-screen__templates ${isTemplatesExpanded ? 'chat-screen__templates--expanded' : 'chat-screen__templates--collapsed'}`}
+        ref={templatesRef}
+        onTouchStart={handleTemplatesTouchStart}
+        onTouchMove={handleTemplatesTouchMove}
+        onTouchEnd={handleTemplatesTouchEnd}
+      >
+        <div className="chat-screen__templates-scroll">
+          {quickTemplates.map((template) => (
+            <Chip
+              key={template.id}
+              label={template.label}
+              icon={template.icon}
+              onClick={() => handleTemplateClick(template.id)}
+              variant="outlined"
+            />
+          ))}
+        </div>
       </div>
     </div>
   );

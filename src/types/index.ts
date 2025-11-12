@@ -34,6 +34,7 @@ export interface Location {
 
 export interface UserProfile {
   username: string;
+  dateOfBirth?: string; // Дата рождения в формате YYYY-MM-DD
   placeOfBirth: Location;
   timeOfBirth: string;
   isTimeRectified: boolean;

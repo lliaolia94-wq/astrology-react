@@ -18,6 +18,7 @@ export const TagsInput: React.FC<TagsInputProps> = ({
 }) => {
   const [inputValue, setInputValue] = useState('#');
   const inputRef = useRef<HTMLInputElement>(null);
+  const prevInputValueRef = useRef('#');
 
   const prevTagsLengthRef = useRef(tags.length);
 
@@ -25,6 +26,7 @@ export const TagsInput: React.FC<TagsInputProps> = ({
     // Когда добавляется новый тег, сбрасываем поле ввода на #
     if (tags.length > prevTagsLengthRef.current) {
       setInputValue('#');
+      prevInputValueRef.current = '#';
       // Устанавливаем курсор после #
       setTimeout(() => {
         if (inputRef.current) {
@@ -52,6 +54,7 @@ export const TagsInput: React.FC<TagsInputProps> = ({
         if (newTags.length > 0) {
           onChange([...tags, ...newTags]);
           setInputValue('#');
+          prevInputValueRef.current = '#';
         }
       }
     } else if (e.key === 'Backspace') {
@@ -82,6 +85,40 @@ export const TagsInput: React.FC<TagsInputProps> = ({
       }
     }
     
+    // Автоматически добавляем # после каждого пробела, если после него нет #
+    // Собираем новую строку по частям для корректной обработки
+    let newValue = '';
+    let addedCharsBeforeCursor = 0;
+    
+    for (let i = 0; i < value.length; i++) {
+      const char = value[i];
+      newValue += char;
+      
+      // Если это пробел и следующий символ не #, добавляем #
+      if (char === ' ') {
+        if (i + 1 >= value.length || value[i + 1] !== '#') {
+          newValue += '#';
+          // Если этот пробел был до позиции курсора, учитываем добавленный символ
+          if (i < cursorPos) {
+            addedCharsBeforeCursor++;
+          }
+        }
+      }
+    }
+    
+    value = newValue;
+    
+    // Обновляем позицию курсора с учетом добавленных символов
+    if (addedCharsBeforeCursor > 0 && inputRef.current) {
+      const newCursorPos = cursorPos + addedCharsBeforeCursor;
+      setTimeout(() => {
+        if (inputRef.current) {
+          inputRef.current.setSelectionRange(newCursorPos, newCursorPos);
+        }
+      }, 0);
+    }
+    
+    prevInputValueRef.current = value;
     setInputValue(value);
   };
 

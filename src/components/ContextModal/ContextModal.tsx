@@ -8,6 +8,7 @@ import './ContextModal.css';
 export interface ContextModalProps {
   contextEntries: ContextEntry[];
   onDelete?: (id: string) => void;
+  onEdit?: (entry: ContextEntry) => void;
 }
 
 const formatDateTime = (date: string, time: string): string => {
@@ -38,7 +39,7 @@ const truncateText = (text: string, maxLength: number = 20): string => {
   return text.substring(0, maxLength).trim() + '...';
 };
 
-export const ContextModal: React.FC<ContextModalProps> = ({ contextEntries, onDelete }) => {
+export const ContextModal: React.FC<ContextModalProps> = ({ contextEntries, onDelete, onEdit }) => {
   const [swipedId, setSwipedId] = useState<string | null>(null);
 
   // Сортируем записи по дате создания (новые сверху)
@@ -72,19 +73,46 @@ export const ContextModal: React.FC<ContextModalProps> = ({ contextEntries, onDe
               }
             },
             onTap: () => {
+              // Если запись свайпнута, удаляем при тапе
               if (swipedId === entry.id && onDelete) {
                 onDelete(entry.id);
                 setSwipedId(null);
+              } 
+              // Если запись не свайпнута, открываем на редактирование (для touch устройств)
+              else if (swipedId !== entry.id && onEdit) {
+                onEdit(entry);
               }
             },
             trackMouse: true,
+            preventScrollOnSwipe: true,
+            touchEventOptions: { passive: false },
           });
+
+          const handleItemClick = (e: React.MouseEvent) => {
+            // Не открываем запись, если был свайп для удаления
+            if (swipedId === entry.id) {
+              return;
+            }
+            // Открываем запись на редактирование (для мыши)
+            if (onEdit) {
+              onEdit(entry);
+            }
+          };
 
           return (
           <div 
             key={entry.id} 
             className={`context-modal__item ${swipedId === entry.id ? 'context-modal__item--swiped' : ''}`}
             {...swipeHandlers}
+            onClick={handleItemClick}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if ((e.key === 'Enter' || e.key === ' ') && swipedId !== entry.id && onEdit) {
+                e.preventDefault();
+                onEdit(entry);
+              }
+            }}
           >
             <div className="context-modal__item-header">
               <Typography variant="caption" className="context-modal__item-date" as="div">

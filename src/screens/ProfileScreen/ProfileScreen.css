@@ -333,6 +333,25 @@
   opacity: 1;
 }
 
+.profile-screen__rectification-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.65rem;
+  min-height: 36px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  background: rgba(96, 165, 250, 0.14);
+  color: #f1f5f9;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.profile-screen__rectification-cta:hover {
+  background: rgba(96, 165, 250, 0.22);
+}
+
 /* Форма редактирования */
 .profile-screen__edit-form {
   display: flex;

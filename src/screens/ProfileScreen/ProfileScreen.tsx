@@ -1,8 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { User, Notebook, Star, Users, Settings, ChevronRight, ChevronDown, Check, MapPin, Clock, Plus, Calendar, Bell, BarChart3, Shield, Info, Download } from 'lucide-react';
 import { Typography } from '../../design-system/components';
 import { Modal, ContextModal, MultiSelect, TagsInput, ContactsModal, Select, Toggle } from '../../components';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
+import { getAstroStatus } from '../../services/astroStatusService';
+import { featureFlags } from '../../utils/featureFlags';
+import { getRectificationGate } from '../../features/birth-time-rectification/rectificationState';
 import { UserProfile, Location, ContextEntry, Contact, AppSettings, ASTROLOGY_SCHOOLS, ASTROLOGY_CATEGORIES } from '../../types';
 import './ProfileScreen.css';
 
@@ -26,7 +30,9 @@ const defaultProfile: UserProfile = {
 };
 
 export const ProfileScreen: React.FC = () => {
+  const navigate = useNavigate();
   const [expandedMenuItem, setExpandedMenuItem] = useState<string | null>(null);
+  const [rectificationAvailable, setRectificationAvailable] = useState(false);
   const [profile, setProfile] = useLocalStorage<UserProfile>('userProfile', defaultProfile);
   const [contextEntries, setContextEntries] = useLocalStorage<ContextEntry[]>('contextEntries', []);
   const [contacts, setContacts] = useLocalStorage<Contact[]>('contacts', []);
@@ -65,6 +71,37 @@ export const ProfileScreen: React.FC = () => {
   };
   
   const [settings, setSettings] = useLocalStorage<AppSettings>('appSettings', defaultSettings);
+
+  useEffect(() => {
+    if (!featureFlags.birthTimeRectification || !localStorage.getItem('auth_token')) {
+      setRectificationAvailable(false);
+      return;
+    }
+
+    let cancelled = false;
+    (async () => {
+      try {
+        const status = await getAstroStatus();
+        if (cancelled) return;
+        const gate = getRectificationGate(featureFlags.birthTimeRectification, {
+          profileComplete: status.profile_complete,
+          inputsHash: status.inputs_hash,
+          rectificationAvailable: !!status.rectification_available,
+        });
+        setRectificationAvailable(gate.allowed);
+        if (status.birth_time_confidence === 'rectified') {
+          setProfile((prev) => ({ ...prev, isTimeRectified: true }));
+        }
+      } catch {
+        if (!cancelled) setRectificationAvailable(false);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [setProfile]);
+
   const [locationForm, setLocationForm] = useState<Location>({
     city: '',
     country: '',
@@ -971,6 +1008,19 @@ export const ProfileScreen: React.FC = () => {
                   </div>
                 </div>
               )}
+              {rectificationAvailable ? (
+                <button
+                  type="button"
+                  className="profile-screen__rectification-cta"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    navigate('/rectification');
+                  }}
+                >
+                  Уточнить время рождения
+                </button>
+              ) : null}
             </div>
           </div>
 

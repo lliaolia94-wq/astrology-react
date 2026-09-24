@@ -28,3 +28,5 @@ export type { SelectProps } from './Select';
 export { Toggle } from './Toggle';
 export type { ToggleProps } from './Toggle';
 
+export { ProtectedRoute } from './ProtectedRoute';
+

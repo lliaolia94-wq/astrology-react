@@ -2,9 +2,15 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import { useSwipeable } from 'react-swipeable';
 import { MessageCircle, Calendar, Star, User } from 'lucide-react';
-import { BottomNavigation } from './components';
+import { BottomNavigation, ProtectedRoute } from './components';
 import type { NavigationItem } from './components/BottomNavigation';
-import { ChatScreen, CalendarScreen, TemplatesScreen, ProfileScreen } from './screens';
+import {
+  ChatScreen,
+  CalendarScreen,
+  TemplatesScreen,
+  ProfileScreen,
+  BirthTimeRectificationScreen,
+} from './screens';
 import './App.css';
 
 const AppContent: React.FC = () => {
@@ -51,20 +57,35 @@ const AppContent: React.FC = () => {
     trackMouse: true,
   });
 
+  const hideBottomNav = location.pathname === '/rectification';
+
   return (
-    <div className="app" {...swipeHandlers}>
+    <div
+      className={`app${location.pathname.startsWith('/rectification') ? ' app--page-scroll' : ''}`}
+      {...swipeHandlers}
+    >
       <Routes>
         <Route path="/" element={<ChatScreen />} />
         <Route path="/calendar" element={<CalendarScreen />} />
         <Route path="/templates" element={<TemplatesScreen />} />
         <Route path="/profile" element={<ProfileScreen />} />
+        <Route
+          path="/rectification"
+          element={
+            <ProtectedRoute>
+              <BirthTimeRectificationScreen />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
 
-      <BottomNavigation
-        items={navigationItems}
-        activeItemId={getActiveItemId()}
-        onItemClick={handleNavigationClick}
-      />
+      {!hideBottomNav && (
+        <BottomNavigation
+          items={navigationItems}
+          activeItemId={getActiveItemId()}
+          onItemClick={handleNavigationClick}
+        />
+      )}
     </div>
   );
 };

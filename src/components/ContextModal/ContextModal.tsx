@@ -88,7 +88,7 @@ export const ContextModal: React.FC<ContextModalProps> = ({ contextEntries, onDe
             touchEventOptions: { passive: false },
           });
 
-          const handleItemClick = (e: React.MouseEvent) => {
+          const handleItemClick = () => {
             // Не открываем запись, если был свайп для удаления
             if (swipedId === entry.id) {
               return;

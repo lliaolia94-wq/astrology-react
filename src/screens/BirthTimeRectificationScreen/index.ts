@@ -1,0 +1,1 @@
+export { BirthTimeRectificationScreen } from './BirthTimeRectificationScreen';

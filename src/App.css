@@ -25,6 +25,22 @@ body {
   background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
 }
 
+/* Full-page scroll routes (rectification — no bottom nav shell) */
+.app.app--page-scroll {
+  height: auto;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.app.app--page-scroll > :first-child {
+  flex: none;
+  min-height: auto;
+  display: block;
+  overflow: visible;
+}
+
 /* Утилиты для скролла (темная тема) */
 ::-webkit-scrollbar {
   width: 8px;
